@@ -3,13 +3,8 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// Hosting: GitHub Pages (project page).
-// CAMBIAMI-GH: sostituisci <user> con l'account GitHub che ospita il repo.
-//   - Project page  → site: 'https://<user>.github.io', base: '/tinypaws-heaven'
-//   - User/org page → site: 'https://<user>.github.io',  base: '/'  (repo <user>.github.io)
-//   - Dominio custom → site: 'https://tinypawsheaven.org', base: '/'
-const SITE = 'https://keryxdesign.github.io';
-const BASE = '/tinypaws-heaven';
+const SITE = 'https://tinypawshaven7.com';
+const BASE = '/';
 
 export default defineConfig({
   site: SITE,
@@ -17,9 +12,9 @@ export default defineConfig({
   trailingSlash: 'always',
   i18n: {
     defaultLocale: 'en',
-    locales: ['en', 'sq'],
+    locales: ['en', 'it', 'sq'],
     routing: {
-      prefixDefaultLocale: false, // EN alla root, albanese sotto /sq/
+      prefixDefaultLocale: false,
       redirectToDefaultLocale: false,
     },
   },
@@ -27,7 +22,7 @@ export default defineConfig({
     sitemap({
       i18n: {
         defaultLocale: 'en',
-        locales: { en: 'en', sq: 'sq' },
+        locales: { en: 'en', it: 'it', sq: 'sq' },
       },
     }),
   ],

@@ -1,4 +1,20 @@
 ---
-import HelloPage from '../../components/pages/HelloPage.astro';
+import Base from '../../layouts/Base.astro';
+import { copy } from '../../i18n/copy';
+const c = copy.sq;
 ---
-<HelloPage lang="sq" />
+<Base title={c.meta.adopt.title} description={c.meta.adopt.description} lang="sq" page="adopt" noindex={true}>
+  <Fragment slot="head">
+    <meta http-equiv="refresh" content="0; url=/sq/adopt/" />
+    <script>window.location.replace('/sq/adopt/');</script>
+  </Fragment>
+  <section class="sec sec-cream">
+    <div class="wrap wrap-narrow" style="display:flex;flex-direction:column;gap:1rem;">
+      <h1>{c.adopt.h1}</h1>
+      <p class="lead">{c.adopt.subtitle}</p>
+      <div>
+        <a href="/sq/adopt/" class="btn btn-primary">{c.nav.adopt}</a>
+      </div>
+    </div>
+  </section>
+</Base>

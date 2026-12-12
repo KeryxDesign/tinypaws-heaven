@@ -1,45 +1,208 @@
 ---
+import { Image } from 'astro:assets';
+import logoImg from '../assets/logo.png';
 import Icon from './Icon.astro';
-import { useTranslations, localizedPath, routes, INSTAGRAM_URL, INSTAGRAM_HANDLE, type Locale } from '../i18n/ui';
-interface Props { lang: Locale; }
+import {
+  EMAIL,
+  FACEBOOK_NAME,
+  FACEBOOK_URL,
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_URL,
+  localizedPath,
+  MAILTO,
+  SITE_NAME,
+  type Locale,
+  type RouteKey,
+} from '../i18n/config';
+import { copy } from '../i18n/copy';
+
+interface Props {
+  lang: Locale;
+}
+
 const { lang } = Astro.props;
-const t = useTranslations(lang);
-const base = import.meta.env.BASE_URL;
-const nav = [
-  { label: t('nav.cats'), slug: routes.cats },
-  { label: t('nav.happy'), slug: routes.happy },
-  { label: t('nav.how'), slug: routes.how },
-  { label: t('nav.about'), slug: routes.about },
-  { label: t('nav.hello'), slug: routes.hello },
+const c = copy[lang];
+
+const footerLinks: Array<{ key: RouteKey; label: string }> = [
+  { key: 'cats', label: c.nav.cats },
+  { key: 'how', label: c.nav.how },
+  { key: 'happy', label: c.nav.happy },
+  { key: 'about', label: c.nav.about },
+  { key: 'adopt', label: c.nav.adopt },
 ];
-const year = 2026;
 ---
-<footer class="sec-warm">
-  <div class="wrap ft">
-    <div class="ft__brand">
-      <span class="ft__name">Tiny Paws <em>Haven 7</em></span>
-      <p class="ft__tag">{t('footer.built')}</p>
+
+<footer class="sec-cocoa site-footer">
+  <div class="wrap ft-grid">
+    <div class="ft-brand">
+      <a href={localizedPath(lang, 'home')} class="ft-logo-pill" aria-label={SITE_NAME}>
+        <Image src={logoImg} alt={SITE_NAME} width={112} height={158} class="ft-logo" />
+      </a>
+      <p class="ft-payoff">{c.footer.payoff}</p>
+      <p class="ft-note">{c.footer.note}</p>
     </div>
-    <nav class="ft__nav" aria-label="Footer">
-      {nav.map((n) => <a href={localizedPath(base, lang, n.slug)}>{n.label}</a>)}
-    </nav>
-    <a class="ft__ig" href={INSTAGRAM_URL} target="_blank" rel="me noopener">
-      <Icon name="instagram" class="ft__igicon" />
-      <span>{INSTAGRAM_HANDLE}</span>
-    </a>
+
+    <div class="ft-col">
+      <h2 class="ft-heading">{c.footer.pagesTitle}</h2>
+      <nav class="ft-nav" aria-label="Footer navigation">
+        {footerLinks.map((item) => (
+          <a href={localizedPath(lang, item.key)} class="ft-link">
+            {item.label}
+          </a>
+        ))}
+      </nav>
+    </div>
+
+    <div class="ft-col">
+      <h2 class="ft-heading">{c.footer.contactTitle}</h2>
+      <ul class="ft-contacts">
+        <li>
+          <a href={INSTAGRAM_URL} target="_blank" rel="me noopener noreferrer" class="ft-contact-link">
+            <Icon name="instagram" size={20} class="ft-icon" />
+            <span>Instagram {INSTAGRAM_HANDLE}</span>
+          </a>
+        </li>
+        <li>
+          <a href={FACEBOOK_URL} target="_blank" rel="me noopener noreferrer" class="ft-contact-link">
+            <Icon name="facebook" size={20} class="ft-icon" />
+            <span>Facebook {FACEBOOK_NAME}</span>
+          </a>
+        </li>
+        <li>
+          <a href={MAILTO} class="ft-contact-link">
+            <Icon name="mail" size={20} class="ft-icon" />
+            <span>{EMAIL}</span>
+          </a>
+        </li>
+      </ul>
+    </div>
   </div>
-  <p class="ft__copy">© {year} Tiny Paws Haven 7 · Tirana</p>
+
+  <div class="wrap ft-bottom">
+    <p>{c.footer.copyright}</p>
+  </div>
 </footer>
 
 <style>
-  .ft { display: flex; flex-wrap: wrap; gap: 2rem 3rem; align-items: flex-start; justify-content: space-between; }
-  .ft__name { font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; color: var(--color-cream); }
-  .ft__name em { font-style: normal; color: var(--color-peach); }
-  .ft__tag { margin-top: .5rem; max-width: 22rem; color: color-mix(in srgb, var(--color-cream) 82%, transparent); }
-  .ft__nav { display: grid; gap: .55rem; }
-  .ft__nav a { color: color-mix(in srgb, var(--color-cream) 86%, transparent); text-decoration: none; }
-  .ft__nav a:hover { color: var(--color-honey); }
-  .ft__ig { display: inline-flex; align-items: center; gap: .55rem; color: var(--color-honey); text-decoration: none; font-weight: 600; }
-  .ft__igicon { width: 1.4rem; height: 1.4rem; }
-  .ft__copy { text-align: center; margin-top: 2.5rem; font-size: .85rem; color: color-mix(in srgb, var(--color-cream) 62%, transparent); }
+  .site-footer {
+    padding-block: clamp(3rem, 6vw, 4.5rem) 2rem;
+  }
+
+  .ft-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: 2.5rem 3rem;
+    align-items: start;
+  }
+
+  .ft-logo-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-cream);
+    padding: 0.5rem 0.75rem;
+    border-radius: 16px;
+    text-decoration: none;
+  }
+
+  .ft-logo {
+    height: 62px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .ft-payoff {
+    margin-top: 1rem;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--color-honey);
+    letter-spacing: 0.01em;
+  }
+
+  .ft-note {
+    margin-top: 0.55rem;
+    max-width: 34ch;
+    font-size: 0.98rem;
+    line-height: 1.58;
+    color: color-mix(in srgb, var(--color-white) 86%, transparent);
+  }
+
+  .ft-heading {
+    font-size: 1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-peach);
+    margin-bottom: 1rem;
+  }
+
+  .ft-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .ft-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-white);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+
+  .ft-link:hover {
+    color: var(--color-honey);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .ft-contacts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .ft-contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 44px;
+    color: var(--color-white);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.98rem;
+    word-break: break-word;
+  }
+
+  .ft-contact-link:hover {
+    color: var(--color-honey);
+  }
+
+  .ft-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+    color: var(--color-honey);
+  }
+
+  .ft-bottom {
+    margin-top: 2.75rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 0.9rem;
+    color: color-mix(in srgb, var(--color-white) 72%, transparent);
+  }
+
+  @media (max-width: 820px) {
+    .ft-grid {
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+    }
+  }
 </style>

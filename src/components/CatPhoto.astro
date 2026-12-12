@@ -1,0 +1,123 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  photoKey: string;
+  alt: string;
+  caption?: string;
+  shortLabel?: string;
+  ratio?: '4/3' | '4/5' | '16/10' | '1/1';
+  badge?: string;
+  priority?: boolean;
+}
+
+const { photoKey, alt, caption, shortLabel, ratio = '4/3', badge, priority = false } = Astro.props;
+
+const defaultLabels: Record<string, string> = {
+  'nora-1': 'Nora',
+  'nora-2': 'Nora',
+  'nora-3': 'Nora',
+  mochi: 'Mochi',
+  pashem: 'Pashëm',
+  koko: 'Koko',
+  'lua-davide': 'Lua & Davide',
+};
+
+const placeholderLabel = shortLabel ?? defaultLabels[photoKey.toLowerCase()] ?? 'Tiny Paws Haven';
+
+// Automatic drop-in support: place e.g. src/assets/cats/nora-1.jpg, mochi.jpg, pashem.jpg, koko.jpg, lua-davide.jpg
+const localPhotos = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/cats/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP}',
+  { eager: true }
+);
+
+let matchedImage: ImageMetadata | undefined;
+for (const [path, mod] of Object.entries(localPhotos)) {
+  const filename = path.split('/').pop() ?? '';
+  const stem = filename.replace(/\.[^.]+$/, '').toLowerCase();
+  if (stem === photoKey.toLowerCase()) {
+    matchedImage = mod.default;
+    break;
+  }
+}
+---
+
+<figure class="photo-figure">
+  <div class="photo-frame" style={`aspect-ratio: ${ratio};`}>
+    {matchedImage ? (
+      <Image
+        src={matchedImage}
+        alt={alt}
+        class="photo-frame__img"
+        widths={[480, 760, 1080]}
+        sizes="(max-width: 768px) 100vw, 560px"
+        loading={priority ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : undefined}
+      />
+    ) : (
+      <div class="photo-frame__placeholder" role="img" aria-label={alt}>
+        <div class="photo-frame__inner">
+          <Icon name="cat" size={48} class="photo-frame__icon" />
+          <span class="photo-frame__tag">{placeholderLabel}</span>
+        </div>
+      </div>
+    )}
+    {badge && <span class="pill pill-available photo-frame__badge">{badge}</span>}
+  </div>
+  {caption && <figcaption class="photo-caption">{caption}</figcaption>}
+</figure>
+
+<style>
+  .photo-frame {
+    position: relative;
+    width: 100%;
+    border-radius: 22px;
+    overflow: hidden;
+    background: var(--color-peach-wash);
+    border: 1.5px solid color-mix(in srgb, var(--color-apricot) 42%, transparent);
+  }
+
+  .photo-frame__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .photo-frame__placeholder {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    background:
+      radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.65) 0%, transparent 52%),
+      linear-gradient(145deg, #f8ebde 0%, #f0d3b8 100%);
+    text-align: center;
+  }
+
+  .photo-frame__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-terracotta);
+  }
+
+  .photo-frame__tag {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.05rem;
+    line-height: 1.25;
+    color: var(--color-cocoa);
+    letter-spacing: 0.01em;
+  }
+
+  .photo-frame__badge {
+    position: absolute;
+    top: 0.9rem;
+    left: 0.9rem;
+    box-shadow: 0 4px 12px rgba(74, 53, 38, 0.12);
+  }
+</style>

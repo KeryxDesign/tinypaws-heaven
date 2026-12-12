@@ -1,0 +1,1120 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../Icon.astro';
+import {
+  EMAIL,
+  FACEBOOK_NAME,
+  FACEBOOK_URL,
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_URL,
+  localizedPath,
+  MAILTO,
+  type Locale,
+} from '../../i18n/config';
+import { copy } from '../../i18n/copy';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const c = copy[lang];
+const f = c.adopt;
+---
+
+<Base title={c.meta.adopt.title} description={c.meta.adopt.description} lang={lang} page="adopt">
+  <section class="sec sec-cream">
+    <div class="wrap adopt-layout">
+      <!-- Intro -->
+      <div class="adopt-intro">
+        <h1>{f.h1}</h1>
+        <p class="lead">{f.subtitle}</p>
+      </div>
+
+      <!-- 3-Step Form Card -->
+      <div
+        class="form-card"
+        id="adopt-wizard"
+        data-lang={lang}
+        data-err-required={f.errors.required}
+        data-err-email={f.errors.email}
+        data-err-agreements={f.errors.agreements}
+        data-err-technical={f.errors.technical}
+        data-sending={f.sendingLabel}
+        data-submit-label={f.btnSubmit}
+      >
+        <!-- Progress Bar -->
+        <div class="progress-wrap" id="wizard-progress">
+          <div class="progress-bar" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1">
+            <div class="progress-fill" id="progress-fill" style="width: 33.33%;"></div>
+          </div>
+          <ol class="step-pills" aria-label="Application steps">
+            {f.steps.map((label, idx) => (
+              <li class:list={['step-pill', { 'is-active': idx === 0 }]} data-step-pill={idx + 1}>
+                <span class="step-pill__dot">{idx + 1}</span>
+                <span class="step-pill__text">{label}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <form id="adopt-form" method="post" action="/adopt.php" novalidate>
+          <!-- Hidden metadata -->
+          <input type="hidden" name="kitten" value="Nora" />
+          <input type="hidden" name="lang" value={lang} />
+
+          <!-- Honeypot anti-spam -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="website_url">Website</label>
+            <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <!-- STEP 1 -->
+          <fieldset class="wizard-step" data-step="1">
+            <legend class="step-heading">{f.step1Title}</legend>
+
+            <div class="field-group">
+              <label for="field-name" class="field-label">
+                {f.nameLabel} <span class="req" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="field-name"
+                name="name"
+                class="text-input"
+                placeholder={f.namePlaceholder}
+                autocomplete="name"
+                required
+              />
+              <p class="field-error" data-error-for="name" role="alert" hidden></p>
+            </div>
+
+            <div class="field-group">
+              <label for="field-email" class="field-label">
+                {f.emailLabel} <span class="req" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="email"
+                id="field-email"
+                name="email"
+                class="text-input"
+                placeholder={f.emailPlaceholder}
+                autocomplete="email"
+                required
+              />
+              <p class="field-error" data-error-for="email" role="alert" hidden></p>
+            </div>
+
+            <div class="field-group">
+              <label for="field-contact" class="field-label">
+                {f.contactLabel} <span class="req" aria-hidden="true">*</span>
+                <span class="field-hint">({f.contactHint})</span>
+              </label>
+              <input
+                type="text"
+                id="field-contact"
+                name="contact"
+                class="text-input"
+                placeholder={f.contactPlaceholder}
+                required
+              />
+              <p class="field-error" data-error-for="contact" role="alert" hidden></p>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label" id="lbl-location">
+                {f.locationLabel} <span class="req" aria-hidden="true">*</span>
+              </span>
+              <div class="choice-grid" role="radiogroup" aria-labelledby="lbl-location">
+                {f.locationOptions.map((opt, idx) => (
+                  <label class="choice-card">
+                    <input
+                      type="radio"
+                      name="location"
+                      value={opt}
+                      data-outside-tirana={idx > 0 ? 'true' : 'false'}
+                      required
+                    />
+                    <span>{opt}</span>
+                  </label>
+                ))}
+              </div>
+              <p class="field-error" data-error-for="location" role="alert" hidden></p>
+
+              <div class="conditional-note" id="location-note" hidden>
+                <Icon name="info" class="note-icon" />
+                <p>{f.locationNote}</p>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label" id="lbl-household">
+                {f.householdLabel} <span class="req" aria-hidden="true">*</span>
+              </span>
+              <div class="choice-grid" role="group" aria-labelledby="lbl-household">
+                {f.householdOptions.map((opt, idx) => (
+                  <label class="choice-card">
+                    <input
+                      type="checkbox"
+                      name="household"
+                      value={opt}
+                      data-kids-toggle={idx === 3 ? 'true' : 'false'}
+                    />
+                    <span>{opt}</span>
+                  </label>
+                ))}
+              </div>
+              <p class="field-error" data-error-for="household" role="alert" hidden></p>
+
+              <div class="conditional-box" id="kids-age-wrap" hidden>
+                <label for="field-kids-age" class="field-label">{f.kidsAgeLabel}</label>
+                <input type="text" id="field-kids-age" name="kids_age" class="text-input" />
+              </div>
+            </div>
+
+            <div class="step-actions step-actions--end">
+              <button type="button" class="btn btn-primary" data-next="2">
+                <span>{f.btnNext}</span>
+                <Icon name="arrow-right" class="btn-icon" />
+              </button>
+            </div>
+          </fieldset>
+
+          <!-- STEP 2 -->
+          <fieldset class="wizard-step" data-step="2" hidden>
+            <legend class="step-heading">{f.step2Title}</legend>
+
+            <div class="field-group">
+              <span class="field-label" id="lbl-housing">
+                {f.housingLabel} <span class="req" aria-hidden="true">*</span>
+              </span>
+              <div class="choice-grid choice-grid--two" role="radiogroup" aria-labelledby="lbl-housing">
+                {f.housingOptions.map((opt, idx) => (
+                  <label class="choice-card">
+                    <input
+                      type="radio"
+                      name="housing"
+                      value={opt}
+                      data-rent-toggle={idx === 1 ? 'true' : 'false'}
+                      required
+                    />
+                    <span>{opt}</span>
+                  </label>
+                ))}
+              </div>
+              <p class="field-error" data-error-for="housing" role="alert" hidden></p>
+
+              <div class="conditional-box" id="landlord-wrap" hidden>
+                <span class="field-label" id="lbl-landlord">{f.landlordLabel}</span>
+                <div class="choice-grid choice-grid--two" role="radiogroup" aria-labelledby="lbl-landlord">
+                  {f.landlordOptions.map((opt) => (
+                    <label class="choice-card">
+                      <input type="radio" name="landlord_ok" value={opt} />
+                      <span>{opt}</span>
+                    </label>
+                  ))}
+                </div>
+                <p class="field-error" data-error-for="landlord_ok" role="alert" hidden></p>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label" id="lbl-indoor">
+                {f.indoorLabel} <span class="req" aria-hidden="true">*</span>
+              </span>
+              <div class="choice-grid" role="radiogroup" aria-labelledby="lbl-indoor">
+                {f.indoorOptions.map((opt) => (
+                  <label class="choice-card">
+                    <input type="radio" name="indoor_outdoor" value={opt} required />
+                    <span>{opt}</span>
+                  </label>
+                ))}
+              </div>
+              <p class="field-error" data-error-for="indoor_outdoor" role="alert" hidden></p>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label" id="lbl-nets">
+                {f.netsLabel} <span class="req" aria-hidden="true">*</span>
+              </span>
+              <div class="choice-grid" role="radiogroup" aria-labelledby="lbl-nets">
+                {f.netsOptions.map((opt) => (
+                  <label class="choice-card">
+                    <input type="radio" name="window_nets" value={opt} required />
+                    <span>{opt}</span>
+                  </label>
+                ))}
+              </div>
+              <p class="field-error" data-error-for="window_nets" role="alert" hidden></p>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label" id="lbl-pets">
+                {f.otherPetsLabel} <span class="req" aria-hidden="true">*</span>
+              </span>
+              <div class="choice-grid choice-grid--two" role="radiogroup" aria-labelledby="lbl-pets">
+                {f.otherPetsOptions.map((opt, idx) => (
+                  <label class="choice-card">
+                    <input
+                      type="radio"
+                      name="other_pets"
+                      value={opt}
+                      data-pets-toggle={idx === 1 ? 'true' : 'false'}
+                      required
+                    />
+                    <span>{opt}</span>
+                  </label>
+                ))}
+              </div>
+              <p class="field-error" data-error-for="other_pets" role="alert" hidden></p>
+
+              <div class="conditional-box" id="other-pets-wrap" hidden>
+                <label for="field-other-pets-info" class="field-label">{f.otherPetsInfoLabel}</label>
+                <textarea
+                  id="field-other-pets-info"
+                  name="other_pets_info"
+                  rows="3"
+                  class="text-input text-area"
+                ></textarea>
+                <p class="field-error" data-error-for="other_pets_info" role="alert" hidden></p>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label" id="lbl-hours">
+                {f.hoursLabel} <span class="req" aria-hidden="true">*</span>
+              </span>
+              <div class="choice-grid" role="radiogroup" aria-labelledby="lbl-hours">
+                {f.hoursOptions.map((opt) => (
+                  <label class="choice-card">
+                    <input type="radio" name="hours_alone" value={opt} required />
+                    <span>{opt}</span>
+                  </label>
+                ))}
+              </div>
+              <p class="field-error" data-error-for="hours_alone" role="alert" hidden></p>
+            </div>
+
+            <div class="step-actions">
+              <button type="button" class="btn btn-secondary" data-back="1">
+                <Icon name="arrow-left" class="btn-icon" />
+                <span>{f.btnBack}</span>
+              </button>
+              <button type="button" class="btn btn-primary" data-next="3">
+                <span>{f.btnNext}</span>
+                <Icon name="arrow-right" class="btn-icon" />
+              </button>
+            </div>
+          </fieldset>
+
+          <!-- STEP 3 -->
+          <fieldset class="wizard-step" data-step="3" hidden>
+            <legend class="step-heading">{f.step3Title}</legend>
+
+            <div class="field-group">
+              <label for="field-why" class="field-label">
+                {f.whyLabel} <span class="req" aria-hidden="true">*</span>
+              </label>
+              <textarea
+                id="field-why"
+                name="why_nora"
+                rows="4"
+                class="text-input text-area"
+                placeholder={f.whyPlaceholder}
+                required
+              ></textarea>
+              <p class="field-error" data-error-for="why_nora" role="alert" hidden></p>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">
+                {f.agreementsTitle} <span class="req" aria-hidden="true">*</span>
+              </span>
+              <div class="agreements-list">
+                <label class="agree-card">
+                  <input type="checkbox" name="agree_vet" value="yes" required />
+                  <span>{f.agreements[0]}</span>
+                </label>
+                <label class="agree-card">
+                  <input type="checkbox" name="agree_chat" value="yes" required />
+                  <span>{f.agreements[1]}</span>
+                </label>
+                <label class="agree-card">
+                  <input type="checkbox" name="agree_return" value="yes" required />
+                  <span>{f.agreements[2]}</span>
+                </label>
+              </div>
+              <p class="field-error" data-error-for="agreements" role="alert" hidden></p>
+            </div>
+
+            <p class="privacy-note">{f.privacyNote}</p>
+
+            <p class="form-global-error" id="form-global-error" role="alert" hidden></p>
+
+            <div class="step-actions">
+              <button type="button" class="btn btn-secondary" data-back="2">
+                <Icon name="arrow-left" class="btn-icon" />
+                <span>{f.btnBack}</span>
+              </button>
+              <button type="submit" class="btn btn-primary" id="submit-btn">
+                <span>{f.btnSubmit}</span>
+                <Icon name="arrow-right" class="btn-icon" />
+              </button>
+            </div>
+          </fieldset>
+        </form>
+
+        <!-- THANK YOU SCREEN -->
+        <div class="thank-you" id="thank-you-screen" hidden tabindex="-1">
+          <div class="thank-you__icon" aria-hidden="true">
+            <Icon name="check" size={28} />
+          </div>
+          <h2>{f.thankYou.h2}</h2>
+          <p>{f.thankYou.p1}</p>
+          <p>{f.thankYou.p2}</p>
+          <div class="cta-row thank-you__actions">
+            <a href={localizedPath(lang, 'home')} class="btn btn-primary">{f.thankYou.backHome}</a>
+            <a href={localizedPath(lang, 'happy')} class="btn btn-secondary">{f.thankYou.readHappy}</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Contact Box -->
+      <aside class="quick-contact">
+        <p>
+          {f.quickContactLead}
+          <a href={INSTAGRAM_URL} target="_blank" rel="me noopener noreferrer" class="inline-link">
+            Instagram ({INSTAGRAM_HANDLE})
+          </a>
+          {f.quickContactMid1}
+          <a href={FACEBOOK_URL} target="_blank" rel="me noopener noreferrer" class="inline-link">
+            Facebook ({FACEBOOK_NAME})
+          </a>
+          {f.quickContactMid2}
+          <a href={MAILTO} class="inline-link">{EMAIL}</a>
+          {f.quickContactEnd}
+        </p>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const wizard = document.getElementById('adopt-wizard');
+  const form = document.getElementById('adopt-form') as HTMLFormElement | null;
+  const progressWrap = document.getElementById('wizard-progress');
+  const progressFill = document.getElementById('progress-fill');
+  const progressBar = wizard?.querySelector('.progress-bar');
+  const thankYou = document.getElementById('thank-you-screen');
+  const globalError = document.getElementById('form-global-error');
+  const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement | null;
+
+  if (wizard && form) {
+    const errRequired = wizard.dataset.errRequired || 'Required field';
+    const errEmail = wizard.dataset.errEmail || 'Invalid email';
+    const errAgreements = wizard.dataset.errAgreements || 'Please tick all three boxes';
+    const errTechnical = wizard.dataset.errTechnical || 'Error sending application';
+    const sendingLabel = wizard.dataset.sending || 'Sending...';
+    const submitLabel = wizard.dataset.submitLabel || 'Send';
+
+    let currentStep = 1;
+
+    const showError = (key: string, msg: string) => {
+      const el = form.querySelector(`[data-error-for="${key}"]`) as HTMLElement | null;
+      if (el) {
+        el.textContent = msg;
+        el.hidden = false;
+      }
+    };
+
+    const clearErrors = (scope: ParentNode = form) => {
+      scope.querySelectorAll('.field-error').forEach((el) => {
+        (el as HTMLElement).hidden = true;
+        el.textContent = '';
+      });
+      if (globalError) {
+        globalError.hidden = true;
+        globalError.textContent = '';
+      }
+    };
+
+    const goToStep = (step: number) => {
+      currentStep = step;
+      form.querySelectorAll('.wizard-step').forEach((fs) => {
+        const num = Number((fs as HTMLElement).dataset.step);
+        (fs as HTMLElement).hidden = num !== step;
+      });
+
+      if (progressFill) {
+        progressFill.style.width = `${(step / 3) * 100}%`;
+      }
+      if (progressBar) {
+        progressBar.setAttribute('aria-valuenow', String(step));
+      }
+
+      wizard.querySelectorAll('[data-step-pill]').forEach((pill) => {
+        const num = Number((pill as HTMLElement).dataset.stepPill);
+        pill.classList.toggle('is-active', num === step);
+        pill.classList.toggle('is-done', num < step);
+      });
+
+      wizard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    // Conditional UI: Location -> transport note
+    const locationNote = document.getElementById('location-note');
+    form.querySelectorAll('input[name="location"]').forEach((input) => {
+      input.addEventListener('change', () => {
+        const checked = form.querySelector('input[name="location"]:checked') as HTMLInputElement | null;
+        if (locationNote) {
+          locationNote.hidden = checked?.dataset.outsideTirana !== 'true';
+        }
+      });
+    });
+
+    // Conditional UI: Household -> With kids -> kids age
+    const kidsAgeWrap = document.getElementById('kids-age-wrap');
+    const kidsToggle = form.querySelector('input[data-kids-toggle="true"]') as HTMLInputElement | null;
+    if (kidsToggle && kidsAgeWrap) {
+      kidsToggle.addEventListener('change', () => {
+        kidsAgeWrap.hidden = !kidsToggle.checked;
+      });
+    }
+
+    // Conditional UI: Housing -> I rent -> landlord
+    const landlordWrap = document.getElementById('landlord-wrap');
+    form.querySelectorAll('input[name="housing"]').forEach((input) => {
+      input.addEventListener('change', () => {
+        const checked = form.querySelector('input[name="housing"]:checked') as HTMLInputElement | null;
+        if (landlordWrap) {
+          landlordWrap.hidden = checked?.dataset.rentToggle !== 'true';
+        }
+      });
+    });
+
+    // Conditional UI: Other pets -> Yes -> details
+    const otherPetsWrap = document.getElementById('other-pets-wrap');
+    form.querySelectorAll('input[name="other_pets"]').forEach((input) => {
+      input.addEventListener('change', () => {
+        const checked = form.querySelector('input[name="other_pets"]:checked') as HTMLInputElement | null;
+        if (otherPetsWrap) {
+          otherPetsWrap.hidden = checked?.dataset.petsToggle !== 'true';
+        }
+      });
+    });
+
+    // Validation per step
+    const validateStep = (step: number): boolean => {
+      const fs = form.querySelector(`.wizard-step[data-step="${step}"]`);
+      if (!fs) return true;
+      clearErrors(fs);
+      let valid = true;
+      let firstInvalid: HTMLElement | null = null;
+
+      const flag = (key: string, msg: string, focusEl?: HTMLElement | null) => {
+        showError(key, msg);
+        valid = false;
+        if (!firstInvalid && focusEl) firstInvalid = focusEl;
+      };
+
+      if (step === 1) {
+        const nameEl = form.querySelector('#field-name') as HTMLInputElement;
+        const emailEl = form.querySelector('#field-email') as HTMLInputElement;
+        const contactEl = form.querySelector('#field-contact') as HTMLInputElement;
+        const locationChecked = form.querySelector('input[name="location"]:checked');
+        const householdChecked = form.querySelectorAll('input[name="household"]:checked');
+
+        if (!nameEl.value.trim()) flag('name', errRequired, nameEl);
+        const emailVal = emailEl.value.trim();
+        if (!emailVal) {
+          flag('email', errRequired, emailEl);
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+          flag('email', errEmail, emailEl);
+        }
+        if (!contactEl.value.trim()) flag('contact', errRequired, contactEl);
+        if (!locationChecked) flag('location', errRequired, form.querySelector('input[name="location"]'));
+        if (householdChecked.length === 0) {
+          flag('household', errRequired, form.querySelector('input[name="household"]'));
+        }
+      }
+
+      if (step === 2) {
+        const housingChecked = form.querySelector('input[name="housing"]:checked') as HTMLInputElement | null;
+        if (!housingChecked) {
+          flag('housing', errRequired, form.querySelector('input[name="housing"]'));
+        } else if (housingChecked.dataset.rentToggle === 'true') {
+          const landlordChecked = form.querySelector('input[name="landlord_ok"]:checked');
+          if (!landlordChecked) {
+            flag('landlord_ok', errRequired, form.querySelector('input[name="landlord_ok"]'));
+          }
+        }
+
+        if (!form.querySelector('input[name="indoor_outdoor"]:checked')) {
+          flag('indoor_outdoor', errRequired, form.querySelector('input[name="indoor_outdoor"]'));
+        }
+        if (!form.querySelector('input[name="window_nets"]:checked')) {
+          flag('window_nets', errRequired, form.querySelector('input[name="window_nets"]'));
+        }
+
+        const petsChecked = form.querySelector('input[name="other_pets"]:checked') as HTMLInputElement | null;
+        if (!petsChecked) {
+          flag('other_pets', errRequired, form.querySelector('input[name="other_pets"]'));
+        } else if (petsChecked.dataset.petsToggle === 'true') {
+          const petsInfo = form.querySelector('#field-other-pets-info') as HTMLTextAreaElement;
+          if (!petsInfo.value.trim()) {
+            flag('other_pets_info', errRequired, petsInfo);
+          }
+        }
+
+        if (!form.querySelector('input[name="hours_alone"]:checked')) {
+          flag('hours_alone', errRequired, form.querySelector('input[name="hours_alone"]'));
+        }
+      }
+
+      if (step === 3) {
+        const whyEl = form.querySelector('#field-why') as HTMLTextAreaElement;
+        if (!whyEl.value.trim()) flag('why_nora', errRequired, whyEl);
+
+        const a1 = (form.querySelector('input[name="agree_vet"]') as HTMLInputElement)?.checked;
+        const a2 = (form.querySelector('input[name="agree_chat"]') as HTMLInputElement)?.checked;
+        const a3 = (form.querySelector('input[name="agree_return"]') as HTMLInputElement)?.checked;
+        if (!a1 || !a2 || !a3) {
+          flag('agreements', errAgreements, form.querySelector('input[name="agree_vet"]'));
+        }
+      }
+
+      if (firstInvalid) {
+        (firstInvalid as HTMLElement).focus();
+      }
+      return valid;
+    };
+
+    // Next / Back buttons
+    form.querySelectorAll('[data-next]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextStep = Number((btn as HTMLElement).dataset.next);
+        if (validateStep(currentStep)) {
+          goToStep(nextStep);
+        }
+      });
+    });
+
+    form.querySelectorAll('[data-back]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const prevStep = Number((btn as HTMLElement).dataset.back);
+        clearErrors();
+        goToStep(prevStep);
+      });
+    });
+
+    const showThankYou = () => {
+      form.hidden = true;
+      if (progressWrap) progressWrap.hidden = true;
+      wizard.classList.add('is-submitted');
+      if (thankYou) {
+        thankYou.hidden = false;
+        thankYou.focus();
+      }
+      wizard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    // Submit handler
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!validateStep(3)) return;
+
+      const fd = new FormData(form);
+      const payload = {
+        kitten: fd.get('kitten'),
+        lang: fd.get('lang'),
+        website_url: fd.get('website_url'),
+        name: fd.get('name'),
+        email: fd.get('email'),
+        contact: fd.get('contact'),
+        location: fd.get('location'),
+        household: fd.getAll('household'),
+        kids_age: fd.get('kids_age'),
+        housing: fd.get('housing'),
+        landlord_ok: fd.get('landlord_ok'),
+        indoor_outdoor: fd.get('indoor_outdoor'),
+        window_nets: fd.get('window_nets'),
+        other_pets: fd.get('other_pets'),
+        other_pets_info: fd.get('other_pets_info'),
+        hours_alone: fd.get('hours_alone'),
+        why_nora: fd.get('why_nora'),
+        agree_vet: fd.get('agree_vet') === 'yes',
+        agree_chat: fd.get('agree_chat') === 'yes',
+        agree_return: fd.get('agree_return') === 'yes',
+      };
+
+      const isLocalDev =
+        window.location.hostname === 'localhost' ||
+        window.location.hostname === '127.0.0.1';
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        const span = submitBtn.querySelector('span');
+        if (span) span.textContent = sendingLabel;
+      }
+
+      try {
+        const res = await fetch('/adopt.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload),
+        });
+
+        const contentType = res.headers.get('content-type') || '';
+        if (res.ok && contentType.includes('application/json')) {
+          const data = await res.json();
+          if (data && data.ok) {
+            showThankYou();
+            return;
+          }
+        }
+
+        // Local dev fallback only (Astro dev server serves PHP as plain text or 404)
+        if (isLocalDev) {
+          console.info('[Tiny Paws Haven Dev Mode] Form payload captured locally:', payload);
+          showThankYou();
+          return;
+        }
+
+        throw new Error('Submission failed');
+      } catch {
+        if (isLocalDev) {
+          console.info('[Tiny Paws Haven Dev Mode] Form payload captured locally:', payload);
+          showThankYou();
+          return;
+        }
+        if (globalError) {
+          globalError.textContent = errTechnical;
+          globalError.hidden = false;
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          const span = submitBtn.querySelector('span');
+          if (span) span.textContent = submitLabel;
+        }
+      }
+    });
+  }
+</script>
+
+<style>
+  .adopt-layout {
+    max-width: 48rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .adopt-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .form-card {
+    background: var(--color-white);
+    border: 1.5px solid color-mix(in srgb, var(--color-peach) 90%, transparent);
+    border-radius: 24px;
+    padding: clamp(1.35rem, 3.8vw, 2.5rem);
+    box-shadow: 0 14px 36px -26px rgba(74, 53, 38, 0.25);
+  }
+
+  /* Progress Bar */
+  .progress-wrap {
+    margin-bottom: 2rem;
+  }
+
+  .progress-bar {
+    height: 8px;
+    background: var(--color-peach-wash);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--color-terracotta);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  .step-pills {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .step-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--color-slate);
+    opacity: 0.72;
+  }
+
+  .step-pill.is-active {
+    color: var(--color-cocoa);
+    opacity: 1;
+  }
+
+  .step-pill.is-done {
+    color: #215928;
+    opacity: 0.95;
+  }
+
+  .step-pill__dot {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: var(--color-peach-wash);
+    color: var(--color-cocoa);
+    font-variant-numeric: tabular-nums;
+    display: grid;
+    place-items: center;
+    font-size: 0.85rem;
+  }
+
+  .step-pill.is-active .step-pill__dot {
+    background: var(--color-terracotta);
+    color: var(--color-white);
+  }
+
+  .step-pill.is-done .step-pill__dot {
+    background: var(--color-leaf);
+    color: var(--color-white);
+  }
+
+  /* Honeypot */
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  /* Step Fieldset */
+  .wizard-step {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .wizard-step[hidden] {
+    display: none;
+  }
+
+  .step-heading {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.35rem, 2.5vw, 1.65rem);
+    color: var(--color-cocoa);
+    margin-bottom: 0.35rem;
+    padding: 0;
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .field-label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--color-cocoa);
+    line-height: 1.35;
+  }
+
+  .field-hint {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 0.94rem;
+    color: var(--color-slate);
+    margin-left: 0.25rem;
+  }
+
+  .req {
+    color: var(--color-terracotta);
+  }
+
+  .text-input {
+    width: 100%;
+    min-height: 50px;
+    padding: 0.78rem 1rem;
+    border-radius: 12px;
+    border: 1.5px solid color-mix(in srgb, var(--color-apricot) 65%, transparent);
+    background: var(--color-cream);
+    color: var(--color-cocoa);
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .text-input:focus {
+    background: var(--color-white);
+    border-color: var(--color-terracotta);
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-terracotta) 18%, transparent);
+  }
+
+  .text-area {
+    min-height: 112px;
+    resize: vertical;
+    line-height: 1.55;
+  }
+
+  /* Choice Cards (Radio / Checkbox) */
+  .choice-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .choice-grid--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .choice-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 50px;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    border: 1.5px solid color-mix(in srgb, var(--color-peach) 95%, transparent);
+    background: var(--color-cream);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.35;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .choice-card:hover {
+    border-color: var(--color-apricot);
+  }
+
+  .choice-card:has(input:checked) {
+    border-color: var(--color-terracotta);
+    background: var(--color-peach-wash);
+  }
+
+  .choice-card input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--color-terracotta);
+    flex: none;
+    margin: 0;
+  }
+
+  /* Conditional Blocks */
+  .conditional-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    margin-top: 0.45rem;
+    padding: 1rem 1.1rem;
+    border-radius: 14px;
+    background: var(--color-honey-soft);
+    border: 1.5px solid color-mix(in srgb, var(--color-honey) 70%, transparent);
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--color-cocoa);
+  }
+
+  .note-icon {
+    width: 22px;
+    height: 22px;
+    color: var(--color-terracotta);
+    flex: none;
+    margin-top: 0.1rem;
+  }
+
+  .conditional-box {
+    margin-top: 0.5rem;
+    padding: 1.1rem;
+    border-radius: 14px;
+    background: var(--color-peach-wash);
+    border: 1.5px solid color-mix(in srgb, var(--color-apricot) 45%, transparent);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .conditional-box[hidden],
+  .conditional-note[hidden] {
+    display: none;
+  }
+
+  /* Agreements */
+  .agreements-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .agree-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    padding: 0.95rem 1.05rem;
+    border-radius: 14px;
+    border: 1.5px solid color-mix(in srgb, var(--color-peach) 95%, transparent);
+    background: var(--color-cream);
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .agree-card:has(input:checked) {
+    border-color: var(--color-leaf);
+    background: var(--color-leaf-bg);
+  }
+
+  .agree-card input {
+    width: 22px;
+    height: 22px;
+    accent-color: var(--color-leaf);
+    flex: none;
+    margin-top: 0.15rem;
+  }
+
+  .privacy-note {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--color-slate);
+    padding: 0.85rem 1rem;
+    background: var(--color-cream);
+    border-radius: 12px;
+  }
+
+  /* Errors */
+  .field-error,
+  .form-global-error {
+    color: #9e2a2b;
+    font-size: 0.94rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .form-global-error {
+    padding: 0.9rem 1rem;
+    background: #fdecec;
+    border: 1.5px solid #e5a5a5;
+    border-radius: 12px;
+  }
+
+  /* Actions */
+  .step-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+    padding-top: 0.5rem;
+  }
+
+  .step-actions--end {
+    justify-content: flex-end;
+  }
+
+  .btn-icon {
+    width: 1.15rem;
+    height: 1.15rem;
+    flex: none;
+  }
+
+  /* Thank You */
+  .form-card.is-submitted {
+    padding: clamp(1.75rem, 5vw, 3rem);
+    border-color: color-mix(in srgb, var(--color-leaf) 45%, transparent);
+  }
+
+  .thank-you {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.1rem;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    outline: none;
+  }
+
+  .thank-you:focus,
+  .thank-you:focus-visible {
+    outline: none;
+  }
+
+  .thank-you[hidden] {
+    display: none;
+  }
+
+  .thank-you__icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 999px;
+    background: var(--color-leaf);
+    color: var(--color-white);
+    display: grid;
+    place-items: center;
+  }
+
+  .thank-you__actions {
+    margin-top: 0.65rem;
+    width: 100%;
+  }
+
+  /* Quick Contact */
+  .quick-contact {
+    background: var(--color-peach-wash);
+    border: 1.5px solid color-mix(in srgb, var(--color-peach) 90%, transparent);
+    border-radius: 18px;
+    padding: 1.25rem 1.4rem;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .inline-link {
+    font-weight: 700;
+    color: var(--color-terracotta);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 640px) {
+    .step-pills {
+      grid-template-columns: 1fr;
+      gap: 0.4rem;
+    }
+
+    .choice-grid--two {
+      grid-template-columns: 1fr;
+    }
+
+    .step-actions {
+      flex-direction: column-reverse;
+      align-items: stretch;
+    }
+
+    .step-actions .btn {
+      width: 100%;
+    }
+  }
+</style>

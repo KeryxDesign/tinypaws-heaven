@@ -1,42 +1,53 @@
 ---
-import '@fontsource-variable/fraunces';
-import '@fontsource-variable/newsreader';
 import '../styles/global.css';
-import { defaultLocale, type Locale } from '../i18n/ui';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import {
+  defaultLocale,
+  FACEBOOK_URL,
+  INSTAGRAM_URL,
+  locales,
+  localizedPath,
+  SITE_NAME,
+  SITE_URL,
+  type Locale,
+  type RouteKey,
+} from '../i18n/config';
 
 interface Props {
   title: string;
   description: string;
   lang?: Locale;
-  ogImage?: string;
+  page?: RouteKey;
   noindex?: boolean;
-  altLangPath?: string; // path della stessa pagina nell'altra lingua
 }
 
 const {
   title,
   description,
   lang = defaultLocale,
-  ogImage,
+  page = 'home',
   noindex = false,
 } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImageURL = ogImage ? new URL(ogImage, Astro.site) : null;
-const homeURL = new URL(import.meta.env.BASE_URL, Astro.site).href;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE_URL).href;
+const ogImageURL = new URL('/favicon-512.png', Astro.site ?? SITE_URL).href;
 
 const orgSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: 'Tiny Paws Haven 7',
-  alternateName: 'Tiny Paws Haven',
+  name: SITE_NAME,
+  url: SITE_URL,
+  logo: ogImageURL,
   description:
-    'A small, home-based cat fostering initiative in Tirana, Albania. We take in stray kittens, get them healthy, and help each one find a family.',
-  url: homeURL,
-  logo: new URL(`${import.meta.env.BASE_URL}favicon-512.png`, Astro.site).href,
-  sameAs: ['https://www.instagram.com/tinypawshaven7/'],
+    'Lua and Davide in Tirana, Albania. Not a shelter, no donations accepted: we foster one stray kitten at a time until we find the right home.',
+  sameAs: [INSTAGRAM_URL, FACEBOOK_URL],
   areaServed: { '@type': 'City', name: 'Tirana' },
-  address: { '@type': 'PostalAddress', addressLocality: 'Tirana', addressCountry: 'AL' },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Tirana',
+    addressCountry: 'AL',
+  },
 };
 ---
 
@@ -51,30 +62,58 @@ const orgSchema = {
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#FBF7F2" />
 
+    <!-- Hreflang -->
+    {!noindex &&
+      locales.map((loc) => (
+        <link
+          rel="alternate"
+          hreflang={loc}
+          href={new URL(localizedPath(loc, page), Astro.site ?? SITE_URL).href}
+        />
+      ))}
+    {!noindex && (
+      <link
+        rel="alternate"
+        hreflang="x-default"
+        href={new URL(localizedPath('en', page), Astro.site ?? SITE_URL).href}
+      />
+    )}
+
+    <!-- Fonts: Nunito (display 600/700/800) + Nunito Sans (body 400/600/700) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&family=Nunito:wght@600;700;800&display=swap"
+    />
+
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Tiny Paws Haven 7" />
+    <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    {ogImageURL && <meta property="og:image" content={ogImageURL} />}
+    <meta property="og:image" content={ogImageURL} />
 
     <!-- Twitter Card -->
-    <meta name="twitter:card" content={ogImageURL ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    {ogImageURL && <meta name="twitter:image" content={ogImageURL} />}
+    <meta name="twitter:image" content={ogImageURL} />
 
-    <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.ico`} sizes="48x48" />
-    <link rel="icon" type="image/png" href={`${import.meta.env.BASE_URL}favicon-512.png`} sizes="512x512" />
-    <link rel="apple-touch-icon" href={`${import.meta.env.BASE_URL}apple-touch-icon.png`} />
-    <link rel="sitemap" href={`${import.meta.env.BASE_URL}sitemap-index.xml`} />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/favicon-512.png" sizes="512x512" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
 
     <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
-
     <slot name="head" />
   </head>
   <body>
-    <slot />
+    <Header lang={lang} page={page} />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer lang={lang} />
   </body>
 </html>

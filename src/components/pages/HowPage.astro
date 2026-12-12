@@ -1,103 +1,272 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Header from '../Header.astro';
-import Footer from '../Footer.astro';
-import InstagramCTA from '../InstagramCTA.astro';
-import { useTranslations, type Locale } from '../../i18n/ui';
+import Icon from '../Icon.astro';
+import { localizedPath, type Locale } from '../../i18n/config';
+import { copy } from '../../i18n/copy';
 
-interface Props { lang: Locale; }
+interface Props {
+  lang: Locale;
+}
+
 const { lang } = Astro.props;
-const t = useTranslations(lang);
-
-const copy = {
-  en: {
-    title: 'How adoption works',
-    intro: 'There is no office, no paperwork pile, no waiting list. It is two people making sure a kitten goes to the right home. That is it.',
-    steps: [
-      { h: 'You message us', b: 'Send us a message on Instagram. Even just to ask a question is fine. Tell us a little about you and your home.' },
-      { h: 'We get to know each other', b: 'We chat. You ask us anything about the kitten, and we ask you a few things too. No test, no pressure. We just want the match to be right.' },
-      { h: 'An honest conversation', b: 'We are straight with you about the kitten: the good, and the parts that need patience. A young cat needs time, care, and a bit of mess tolerated. Better to know now.' },
-      { h: 'The kitten settles in', b: 'When it feels right, the kitten comes to you and takes a few days to find its feet. We stay reachable. If something comes up, you write to us.' },
-      { h: 'Home for good', b: 'That is the part we do all this for. And we love a photo now and then, if you feel like sending one.' },
-    ],
-    honestTitle: 'What we don’t do',
-    honestBody: 'We don’t rush a match, and we don’t hand a kitten to just anyone. If a home isn’t right, we say so, kindly. It’s not about you; it’s about a small cat that only gets one new start.',
-    ctaHeading: 'Ready to start?',
-    ctaText: 'A message on Instagram is all it takes.',
-  },
-  sq: {
-    title: 'Si funksionon adoptimi',
-    intro: 'Nuk ka zyrë, nuk ka grumbull letrash, nuk ka listë pritjeje. Janë dy njerëz që sigurohen që një kotele të shkojë në shtëpinë e duhur. Kaq.',
-    steps: [
-      { h: 'Na shkruan', b: 'Na dërgo një mesazh në Instagram. Qoftë edhe vetëm për të pyetur. Na trego pak për ty dhe shtëpinë tënde.' },
-      { h: 'Njihemi me njëri-tjetrin', b: 'Bisedojmë. Na pyet çfarë të duash për kotelen, dhe të pyesim edhe ne ca gjëra. Pa test, pa presion. Duam vetëm që përputhja të jetë e duhura.' },
-      { h: 'Një bisedë e sinqertë', b: 'Jemi të drejtpërdrejtë me ty për kotelen: e mira, dhe pjesët që kërkojnë durim. Një mace e re ka nevojë për kohë, kujdes dhe pak rrëmujë të toleruar. Më mirë ta dish që tani.' },
-      { h: 'Kotelja mësohet me shtëpinë', b: 'Kur ndihet e duhura, kotelja vjen te ti dhe i duhen ca ditë të gjejë vetveten. Mbetemi të arritshëm. Nëse del diçka, na shkruan.' },
-      { h: 'Shtëpi për gjithmonë', b: 'Kjo është pjesa për të cilën e bëjmë të gjithë këtë. Dhe na pëlqen një foto herë pas here, po të kesh dëshirë.' },
-    ],
-    honestTitle: 'Çfarë nuk bëjmë',
-    honestBody: 'Nuk e nxitojmë një përputhje, dhe nuk ia japim kotelen kujtdo. Nëse një shtëpi nuk është e duhura, e themi, me mirësjellje. Nuk ka të bëjë me ty; ka të bëjë me një mace të vogël që merr vetëm një fillim të ri.',
-    ctaHeading: 'Gati për të nisur?',
-    ctaText: 'Mjafton një mesazh në Instagram.',
-  },
-}[lang];
+const c = copy[lang];
+const p = c.how;
 ---
-<Base
-  title={`${copy.title} · ${t('site.name')}`}
-  description="No forms, no bureaucracy. You message us on Instagram, we get to know each other, and the kitten settles in. Here's how it goes."
-  lang={lang}
->
-  <Header lang={lang} page="how" />
-  <main>
-    <section class="sec sec-a">
-      <div class="wrap wrap-narrow">
-        <p class="eyebrow">{t('site.tagline')}</p>
-        <h1 class="page-h">{copy.title}</h1>
-        <p class="lede">{copy.intro}</p>
-      </div>
-    </section>
 
-    <section class="sec sec-b">
-      <div class="wrap wrap-narrow">
-        <ol class="steps">
-          {copy.steps.map((s, i) => (
-            <li class="step">
-              <span class="step__n">{i + 1}</span>
-              <div>
-                <h3 class="step__h">{s.h}</h3>
-                <p class="step__b">{s.b}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
+<Base title={c.meta.how.title} description={c.meta.how.description} lang={lang} page="how">
+  <!-- Intro -->
+  <section class="sec sec-cream">
+    <div class="wrap wrap-narrow page-intro">
+      <h1>{p.h1}</h1>
+      <p class="lead">{p.subtitle}</p>
+    </div>
+  </section>
 
-    <section class="sec sec-cool">
-      <div class="wrap wrap-narrow">
-        <h2 class="section-h">{copy.honestTitle}</h2>
-        <p class="lede lede--light">{copy.honestBody}</p>
-      </div>
-    </section>
+  <!-- 5 Steps -->
+  <section class="sec sec-peach">
+    <div class="wrap wrap-narrow">
+      <h2>{p.stepsTitle}</h2>
+      <ol class="steps-list">
+        {p.steps.map((step, i) => (
+          <li class="step-row">
+            <span class="step-num" aria-hidden="true">{i + 1}</span>
+            <div class="step-body">
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
 
-    <InstagramCTA lang={lang} heading={copy.ctaHeading} text={copy.ctaText} />
-  </main>
-  <Footer lang={lang} />
+  <!-- Money Up Front Box -->
+  <section class="sec sec-cream">
+    <div class="wrap">
+      <div class="transparency-box money-full">
+        <h2>{p.moneyTitle}</h2>
+        <p class="lead">{p.moneyIntro}</p>
+
+        <div class="money-columns">
+          <div class="money-col money-col--we">
+            <h3>{p.weCoverTitle}</h3>
+            <ul class="check-list">
+              {p.weCover.map((item) => (
+                <li>
+                  <span class="tick tick--leaf" aria-hidden="true">
+                    <Icon name="check" size={15} class="tick-icon" />
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="money-col money-col--you">
+            <h3>{p.youCoverTitle}</h3>
+            <ul class="check-list">
+              {p.youCover.map((item) => (
+                <li>
+                  <span class="tick tick--terra" aria-hidden="true">
+                    <Icon name="info" size={15} class="tick-icon" />
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <p class="money-closing">{p.moneyClosing}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- What we do not do -->
+  <section class="sec sec-peach">
+    <div class="wrap wrap-narrow">
+      <h2>{p.notDoTitle}</h2>
+      <ul class="notdo-grid">
+        {p.notDo.map((item) => (
+          <li class="notdo-card">
+            <strong>{item.label}:</strong> {item.text}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="sec sec-cocoa">
+    <div class="wrap wrap-narrow final-cta">
+      <h2>{p.ctaTitle}</h2>
+      <div class="cta-row">
+        <a href={localizedPath(lang, 'adopt')} class="btn btn-honey">
+          <span>{p.ctaBtn}</span>
+          <Icon name="arrow-right" class="btn-icon" />
+        </a>
+      </div>
+    </div>
+  </section>
 </Base>
 
 <style>
-  .page-h { font-size: clamp(2.1rem, 5.5vw, 3.4rem); }
-  .section-h { font-size: clamp(1.8rem, 4.6vw, 2.6rem); }
-  .lede { margin-top: 1rem; font-size: 1.12rem; }
-  .lede--light { color: color-mix(in srgb, var(--color-cream) 88%, transparent); max-width: 40rem; }
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.8rem; counter-reset: none; }
-  .step { display: grid; grid-template-columns: auto 1fr; gap: 1.1rem; align-items: start; }
-  .step__n {
-    font-family: var(--font-display); font-weight: 600; font-size: 1.5rem;
-    width: 3rem; height: 3rem; flex: none; border-radius: 999px;
-    background: var(--color-apricot); color: var(--color-cocoa);
-    display: grid; place-items: center;
+  .page-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
   }
-  .step__h { font-size: 1.4rem; color: var(--color-terracotta); }
-  .step__b { margin-top: .35rem; }
+
+  .steps-list {
+    list-style: none;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .step-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.1rem;
+    background: var(--color-cream);
+    border: 1.5px solid color-mix(in srgb, var(--color-peach) 85%, transparent);
+    border-radius: 18px;
+    padding: 1.35rem 1.4rem;
+  }
+
+  .step-num {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: var(--color-cocoa);
+    color: var(--color-white);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.05rem;
+    font-variant-numeric: tabular-nums;
+    display: grid;
+    place-items: center;
+  }
+
+  .step-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .step-body p {
+    color: var(--color-slate);
+    line-height: 1.6;
+  }
+
+  .money-full {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .money-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .money-col {
+    background: var(--color-cream);
+    border-radius: 16px;
+    padding: 1.35rem;
+    border: 1.5px solid color-mix(in srgb, var(--color-peach) 70%, transparent);
+  }
+
+  .money-col h3 {
+    margin-bottom: 1rem;
+  }
+
+  .check-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    font-size: 1.02rem;
+    line-height: 1.52;
+  }
+
+  .tick {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    color: var(--color-white);
+    margin-top: 0.1rem;
+  }
+
+  .tick--leaf {
+    background: var(--color-leaf);
+  }
+
+  .tick--terra {
+    background: var(--color-terracotta);
+  }
+
+  .tick-icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  .money-closing {
+    font-weight: 600;
+    color: var(--color-cocoa);
+    padding-top: 1rem;
+    border-top: 1.5px solid color-mix(in srgb, var(--color-peach) 80%, transparent);
+  }
+
+  .notdo-grid {
+    list-style: none;
+    margin: 1.6rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .notdo-card {
+    background: var(--color-cream);
+    border: 1.5px solid color-mix(in srgb, var(--color-peach) 80%, transparent);
+    border-radius: 16px;
+    padding: 1.2rem 1.3rem;
+    line-height: 1.58;
+  }
+
+  .final-cta {
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+  }
+
+  .btn-icon {
+    width: 1.15rem;
+    height: 1.15rem;
+    flex: none;
+  }
+
+  @media (max-width: 780px) {
+    .money-columns,
+    .notdo-grid {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>

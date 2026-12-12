@@ -1,6 +1,6 @@
 # Tiny Paws Haven
 
-> Tiny Paws Haven is a personal, home-based cat fostering initiative in Tirana, Albania, run by Lua and Davide. We take in one stray kitten at a time in our apartment, get them clean, checked by our local vet, and dewormed, and find them the right forever family. We are not a shelter and we do not accept donations.
+> Tiny Paws Haven is a personal, home-based cat fostering initiative in Tirana, Albania. We are two people who take in one stray kitten at a time in our apartment, get them clean, checked by our local vet, and dewormed, and find them the right forever family. We are not a shelter and we do not accept donations.
 
 ## Payoff
 Foster. Rehome. Repeat.

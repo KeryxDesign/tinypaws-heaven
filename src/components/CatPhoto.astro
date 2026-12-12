@@ -22,12 +22,11 @@ const defaultLabels: Record<string, string> = {
   mochi: 'Mochi',
   pashem: 'Pashëm',
   koko: 'Koko',
-  'lua-davide': 'Lua & Davide',
 };
 
 const placeholderLabel = shortLabel ?? defaultLabels[photoKey.toLowerCase()] ?? 'Tiny Paws Haven';
 
-// Automatic drop-in support: place e.g. src/assets/cats/nora-1.jpg, mochi.jpg, pashem.jpg, koko.jpg, lua-davide.jpg
+// Automatic drop-in support: place e.g. src/assets/cats/nora-1.jpg, mochi.jpg, pashem.jpg, koko.jpg
 const localPhotos = import.meta.glob<{ default: ImageMetadata }>(
   '../assets/cats/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP}',
   { eager: true }

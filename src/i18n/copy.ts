@@ -217,7 +217,7 @@ export const copy: Record<Locale, SiteCopy> = {
     },
     footer: {
       payoff: 'Foster. Rehome. Repeat.',
-      note: 'Lua & Davide in Tirana, Albania. Not a shelter, no donations accepted: we foster one stray kitten at a time until we find the right home.',
+      note: 'Two of us in Tirana, Albania. Not a shelter, no donations accepted: we foster one stray kitten at a time until we find the right home.',
       pagesTitle: 'Explore',
       contactTitle: 'Get in touch',
       copyright: '© 2026 Tiny Paws Haven · Tirana, Albania',
@@ -226,7 +226,7 @@ export const copy: Record<Locale, SiteCopy> = {
       home: {
         title: 'Tiny Paws Haven | Adopt a Rescue Kitten in Tirana',
         description:
-          'Lua & Davide foster one stray kitten at a time in Tirana. Meet Nora, learn how adoption works, and apply in 3 minutes.',
+          'Two of us in Tirana fostering one stray kitten at a time. Meet Nora, learn how adoption works, and apply in 3 minutes.',
       },
       cats: {
         title: 'Meet Nora | Tiny Paws Haven',
@@ -246,7 +246,7 @@ export const copy: Record<Locale, SiteCopy> = {
       about: {
         title: 'About Us | Tiny Paws Haven',
         description:
-          'Hi, we are Lua & Davide. Two people in Tirana, one stray kitten at a time. Foster. Rehome. Repeat.',
+          'Two people in Tirana, one stray kitten at a time. Foster. Rehome. Repeat.',
       },
       adopt: {
         title: 'Apply to Adopt Nora | Tiny Paws Haven',
@@ -263,7 +263,7 @@ export const copy: Record<Locale, SiteCopy> = {
       kicker: 'Tirana, Albania · Foster. Rehome. Repeat.',
       h1: 'Found in the freezing rain. Ready for your sofa.',
       subtitle:
-        'Hi, we are Lua & Davide. We take in one stray kitten at a time in our home in Tirana, get them clean and checked by our vet, and find them the right family. Right now, Nora is waiting for you.',
+        'We are two cat lovers in Tirana. We take in one stray kitten at a time in our home in Tirana, get them clean and checked by our vet, and find them the right family. Right now, Nora is waiting for you.',
       ctaPrimary: 'Meet Nora',
       ctaSecondary: 'Apply to Adopt',
       heroCaption: 'Nora, black-and-white kitten rescued in Tirana on December 10, 2026.',
@@ -340,7 +340,7 @@ export const copy: Record<Locale, SiteCopy> = {
       },
       about: {
         h2: 'Just two people, one kitten at a time',
-        text: 'We are Lua and Davide, living in Tirana. Tiny Paws Haven is not a shelter and we do not collect donations. We foster one kitten in our apartment until we find a home where they truly belong. Want to help? Adopt Nora, or share her page with someone looking for a cat.',
+        text: 'We are two people living in Tirana. Tiny Paws Haven is not a shelter and we do not collect donations. We foster one kitten in our apartment until we find a home where they truly belong. Want to help? Adopt Nora, or share her page with someone looking for a cat.',
         link: 'More about us',
         socialLead: "Follow Nora's daily updates on ",
         socialMiddle: ' and ',
@@ -523,9 +523,9 @@ export const copy: Record<Locale, SiteCopy> = {
       ctaSecondary: 'Apply to Adopt',
     },
     about: {
-      h1: 'Hi, we are Lua & Davide',
+      h1: 'Two people, one kitten at a time',
       subtitle: 'Two people in Tirana, one stray kitten at a time. Foster. Rehome. Repeat.',
-      photoCaption: 'Lua and Davide at home in Tirana.',
+      photoCaption: 'Nora relaxing at home in Tirana.',
       whyTitle: 'Why we started Tiny Paws Haven',
       whyP1:
         'Living in Tirana, you see stray kittens on the streets every week. We cannot save every cat in the city, and we are not trying to run a shelter. What we can do is open our own apartment to one kitten at a time.',
@@ -594,7 +594,7 @@ export const copy: Record<Locale, SiteCopy> = {
       agreementsTitle: 'Three quick agreements before sending:',
       agreements: [
         "I understand that Nora's remaining vaccine boosters and future spaying are my responsibility and cost.",
-        'I am happy to have a short chat or video call with Lua & Davide before adoption.',
+        'I am happy to have a short chat or video call with us before adoption.',
         'If for any reason I can no longer keep Nora in the future, I promise to contact Tiny Paws Haven first so we can help rehome her safely.',
       ],
       privacyNote:
@@ -608,7 +608,7 @@ export const copy: Record<Locale, SiteCopy> = {
       },
       thankYou: {
         h2: 'Thank you! We got your application.',
-        p1: 'Lua and Davide will read it and get back to you within 24-48 hours via email, WhatsApp, or Instagram.',
+        p1: 'We will read it and get back to you within 24-48 hours via email, WhatsApp, or Instagram.',
         p2: "While you wait, you can follow Nora's daily moments on Instagram (@tinypawshaven7) or read our Happy Tails.",
         backHome: 'Back to Home',
         readHappy: 'Read Happy Tails',
@@ -637,7 +637,7 @@ export const copy: Record<Locale, SiteCopy> = {
     },
     footer: {
       payoff: 'Foster. Rehome. Repeat.',
-      note: 'Lua e Davide a Tirana, Albania. Non siamo un rifugio e non accettiamo donazioni: teniamo in casa un gattino randagio alla volta finché trova la famiglia giusta.',
+      note: 'Due persone a Tirana, Albania. Non siamo un rifugio e non accettiamo donazioni: teniamo in casa un gattino randagio alla volta finché trova la famiglia giusta.',
       pagesTitle: 'Esplora',
       contactTitle: 'Contatti',
       copyright: '© 2026 Tiny Paws Haven · Tirana, Albania',
@@ -646,7 +646,7 @@ export const copy: Record<Locale, SiteCopy> = {
       home: {
         title: 'Tiny Paws Haven | Adotta un gattino salvato a Tirana',
         description:
-          "Lua e Davide prendono in stallo un gattino randagio alla volta a Tirana. Conosci Nora, scopri come funziona l'adozione e candidati in 3 minuti.",
+          "Due persone a Tirana che prendono in stallo un gattino randagio alla volta. Conosci Nora, scopri come funziona l'adozione e candidati in 3 minuti.",
       },
       cats: {
         title: 'Conosci Nora | Tiny Paws Haven',
@@ -666,7 +666,7 @@ export const copy: Record<Locale, SiteCopy> = {
       about: {
         title: 'Chi siamo | Tiny Paws Haven',
         description:
-          'Ciao, siamo Lua e Davide. Due persone a Tirana, un gattino randagio alla volta. Foster. Rehome. Repeat.',
+          'Due persone a Tirana, un gattino randagio alla volta. Foster. Rehome. Repeat.',
       },
       adopt: {
         title: 'Candidati per adottare Nora | Tiny Paws Haven',
@@ -683,7 +683,7 @@ export const copy: Record<Locale, SiteCopy> = {
       kicker: 'Tirana, Albania · Foster. Rehome. Repeat.',
       h1: 'Trovata sotto la pioggia gelata. Pronta per il tuo divano.',
       subtitle:
-        'Ciao, siamo Lua e Davide. Accogliamo in casa nostra a Tirana un gattino randagio alla volta, lo rimettiamo in sesto con il nostro veterinario e gli troviamo la famiglia giusta. Oggi ad aspettarti c’è Nora.',
+        'Siamo due amanti dei gatti a Tirana. Accogliamo in casa nostra un gattino randagio alla volta, lo rimettiamo in sesto con il nostro veterinario e gli troviamo la famiglia giusta. Oggi ad aspettarti c’è Nora.',
       ctaPrimary: 'Conosci Nora',
       ctaSecondary: 'Candidati',
       heroCaption: 'Nora, cucciola bianco e nera salvata a Tirana il 10 dicembre 2026.',
@@ -760,7 +760,7 @@ export const copy: Record<Locale, SiteCopy> = {
       },
       about: {
         h2: 'Due persone, un gattino alla volta',
-        text: 'Siamo Lua e Davide e viviamo a Tirana. Tiny Paws Haven non è un rifugio e non accetta donazioni: teniamo in casa un cucciolo alla volta finché troviamo la famiglia giusta. Vuoi darci una mano? Adotta Nora, o gira questa pagina a qualcuno che sta cercando un gatto.',
+        text: 'Siamo due persone che vivono a Tirana. Tiny Paws Haven non è un rifugio e non accetta donazioni: teniamo in casa un cucciolo alla volta finché troviamo la famiglia giusta. Vuoi darci una mano? Adotta Nora, o gira questa pagina a qualcuno che sta cercando un gatto.',
         link: 'Scopri chi siamo',
         socialLead: 'Segui gli aggiornamenti quotidiani di Nora su ',
         socialMiddle: ' e ',
@@ -944,9 +944,9 @@ export const copy: Record<Locale, SiteCopy> = {
       ctaSecondary: 'Candidati',
     },
     about: {
-      h1: 'Ciao, siamo Lua e Davide',
+      h1: 'Due persone, un gattino alla volta',
       subtitle: 'Due persone a Tirana, un gattino randagio alla volta. Foster. Rehome. Repeat.',
-      photoCaption: 'Lua e Davide a casa a Tirana.',
+      photoCaption: 'Nora al caldo a casa nostra a Tirana.',
       whyTitle: 'Perché è nato Tiny Paws Haven',
       whyP1:
         'Vivendo a Tirana si incontrano cuccioli randagi per strada ogni settimana. Non possiamo salvare tutti i gatti della città e non vogliamo improvvisarci un rifugio. Quello che possiamo fare bene è aprire casa nostra a un gattino alla volta.',
@@ -1015,7 +1015,7 @@ export const copy: Record<Locale, SiteCopy> = {
       agreementsTitle: 'Tre conferme chiare prima di inviare:',
       agreements: [
         'So che i richiami vaccinali successivi e la sterilizzazione futura di Nora saranno a mio carico.',
-        "Sono disponibile a fare una breve chiacchierata o videochiamata conoscitiva con Lua e Davide prima dell'adozione.",
+        "Sono disponibile a fare una breve chiacchierata o videochiamata conoscitiva con noi prima dell'adozione.",
         'Se in futuro, per qualsiasi motivo, non potessi più tenere Nora, mi impegno a ricontattare prima Tiny Paws Haven così da trovarle insieme una nuova casa sicura.',
       ],
       privacyNote:
@@ -1029,7 +1029,7 @@ export const copy: Record<Locale, SiteCopy> = {
       },
       thankYou: {
         h2: 'Grazie! Abbiamo ricevuto la tua candidatura.',
-        p1: 'Lua e Davide la leggeranno e ti risponderanno entro 24-48 ore via email, WhatsApp o Instagram.',
+        p1: 'La leggeremo e ti risponderemo entro 24-48 ore via email, WhatsApp o Instagram.',
         p2: 'Intanto puoi seguire le giornate di Nora su Instagram (@tinypawshaven7) o leggere le nostre storie felici.',
         backHome: 'Torna alla Home',
         readHappy: 'Leggi le storie felici',
@@ -1058,7 +1058,7 @@ export const copy: Record<Locale, SiteCopy> = {
     },
     footer: {
       payoff: 'Foster. Rehome. Repeat.',
-      note: "Lua dhe Davide në Tiranë, Shqipëri. Nuk jemi strehimore dhe nuk pranojmë donacione: marrim në shtëpi një kotele rruge në të njëjtën kohë derisa t'i gjejmë familjen e duhur.",
+      note: "Dy njerëz në Tiranë, Shqipëri. Nuk jemi strehimore dhe nuk pranojmë donacione: marrim në shtëpi një kotele rruge në të njëjtën kohë derisa t'i gjejmë familjen e duhur.",
       pagesTitle: 'Zbulo',
       contactTitle: 'Kontakt',
       copyright: '© 2026 Tiny Paws Haven · Tiranë, Shqipëri',
@@ -1067,7 +1067,7 @@ export const copy: Record<Locale, SiteCopy> = {
       home: {
         title: 'Tiny Paws Haven | Birëso një kotele të shpëtuar në Tiranë',
         description:
-          'Lua dhe Davide kujdesen për një kotele rruge në të njëjtën kohë në Tiranë. Njihu me Norën, shiko si funksionon birësimi dhe apliko në 3 minuta.',
+          'Dy njerëz në Tiranë që kujdesen për një kotele rruge në të njëjtën kohë. Njihu me Norën, shiko si funksionon birësimi dhe apliko në 3 minuta.',
       },
       cats: {
         title: 'Njihu me Norën | Tiny Paws Haven',
@@ -1087,7 +1087,7 @@ export const copy: Record<Locale, SiteCopy> = {
       about: {
         title: 'Rreth nesh | Tiny Paws Haven',
         description:
-          'Përshëndetje, jemi Lua dhe Davide. Dy njerëz në Tiranë, një kotele rruge në të njëjtën kohë. Foster. Rehome. Repeat.',
+          'Dy njerëz në Tiranë, një kotele rruge në të njëjtën kohë. Foster. Rehome. Repeat.',
       },
       adopt: {
         title: 'Apliko për të birësuar Norën | Tiny Paws Haven',
@@ -1104,7 +1104,7 @@ export const copy: Record<Locale, SiteCopy> = {
       kicker: 'Tiranë, Shqipëri · Foster. Rehome. Repeat.',
       h1: 'E gjetur në shiun e akullt. Gati për divanin tënd.',
       subtitle:
-        'Përshëndetje, jemi Lua dhe Davide. Marrim në shtëpinë tonë në Tiranë një kotele rruge në të njëjtën kohë, e pastrojmë, e çojmë te veterineri dhe i gjejmë familjen e duhur. Sot është Nora ajo që po të pret.',
+        'Jemi dy dashamirës të maceve në Tiranë. Marrim në shtëpinë tonë një kotele rruge në të njëjtën kohë, e pastrojmë, e çojmë te veterineri dhe i gjejmë familjen e duhur. Sot është Nora ajo që po të pret.',
       ctaPrimary: 'Njihu me Norën',
       ctaSecondary: 'Apliko për birësim',
       heroCaption: 'Nora, kotele bardhë e zi e shpëtuar në Tiranë më 10 dhjetor 2026.',
@@ -1181,7 +1181,7 @@ export const copy: Record<Locale, SiteCopy> = {
       },
       about: {
         h2: 'Dy njerëz, një kotele në të njëjtën kohë',
-        text: "Jemi Lua dhe Davide dhe jetojmë në Tiranë. Tiny Paws Haven nuk është strehimore dhe nuk mbledh donacione: kujdesemi për një kotele në apartamentin tonë derisa t'i gjejmë familjen ku i takon vërtet. Do të na ndihmosh? Birëso Norën, ose shpërndaje këtë faqe me dikë që po kërkon një mace.",
+        text: "Jemi dy njerëz që jetojmë në Tiranë. Tiny Paws Haven nuk është strehimore dhe nuk mbledh donacione: kujdesemi për një kotele në apartamentin tonë derisa t'i gjejmë familjen ku i takon vërtet. Do të na ndihmosh? Birëso Norën, ose shpërndaje këtë faqe me dikë që po kërkon një mace.",
         link: 'Më shumë rreth nesh',
         socialLead: 'Ndiq përditësimet e përditshme të Norës në ',
         socialMiddle: ' dhe ',
@@ -1365,9 +1365,9 @@ export const copy: Record<Locale, SiteCopy> = {
       ctaSecondary: 'Apliko për birësim',
     },
     about: {
-      h1: 'Përshëndetje, jemi Lua dhe Davide',
+      h1: 'Dy njerëz, një kotele në të njëjtën kohë',
       subtitle: 'Dy njerëz në Tiranë, një kotele rruge në të njëjtën kohë. Foster. Rehome. Repeat.',
-      photoCaption: 'Lua dhe Davide në shtëpi në Tiranë.',
+      photoCaption: 'Nora duke u qetësuar në shtëpi në Tiranë.',
       whyTitle: 'Pse e nisëm Tiny Paws Haven',
       whyP1:
         'Duke jetuar në Tiranë, sheh kotele rruge pothuajse çdo javë. Nuk mund të shpëtojmë çdo mace të qytetit dhe nuk jemi strehimore. Ajo që mund të bëjmë mirë është të hapim derën e apartamentit tonë për një kotele në të njëjtën kohë.',
@@ -1436,7 +1436,7 @@ export const copy: Record<Locale, SiteCopy> = {
       agreementsTitle: 'Tre konfirmime të qarta para dërgimit:',
       agreements: [
         'E kuptoj që dozat e tjera të vaksinës dhe sterilizimi i ardhshëm i Norës janë përgjegjësia dhe shpenzimi im.',
-        'Jam i/e disponueshëm për një bisedë të shkurtër ose video-telefonatë njohëse me Luan dhe Daviden para birësimit.',
+        'Jam i/e disponueshëm për një bisedë të shkurtër ose video-telefonatë njohëse me ne para birësimit.',
         "Nëse në të ardhmen, për çfarëdo arsye, nuk mund ta mbaj më Norën, premtoj t'ju kontaktoj më parë juve që t'i gjejmë bashkë një shtëpi të sigurt.",
       ],
       privacyNote:
@@ -1450,7 +1450,7 @@ export const copy: Record<Locale, SiteCopy> = {
       },
       thankYou: {
         h2: 'Faleminderit! E morëm aplikimin tënd.',
-        p1: 'Lua dhe Davide do ta lexojnë dhe do të të përgjigjen brenda 24-48 orësh me email, WhatsApp ose Instagram.',
+        p1: 'Do ta lexojmë dhe do të të përgjigjemi brenda 24-48 orësh me email, WhatsApp ose Instagram.',
         p2: 'Ndërkohë mund të ndjekësh ditët e Norës në Instagram (@tinypawshaven7) ose të lexosh historitë tona të lumtura.',
         backHome: 'Kthehu në faqen kryesore',
         readHappy: 'Lexo historitë e lumtura',

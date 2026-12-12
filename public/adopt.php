@@ -137,7 +137,7 @@ $lines[] = $whyNora;
 $lines[] = '';
 $lines[] = 'Confirmed agreements:';
 $lines[] = '[x] Remaining vaccine boosters & future spaying covered by adopter';
-$lines[] = '[x] Happy to have a short chat or video call with Lua & Davide';
+$lines[] = '[x] Happy to have a short chat or video call before adoption';
 $lines[] = '[x] Promises to contact Tiny Paws Haven first if ever unable to keep ' . $kitten;
 
 $body = implode("\r\n", $lines);

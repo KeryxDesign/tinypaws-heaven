@@ -156,7 +156,7 @@ const navLinks: Array<{ key: RouteKey; label: string }> = [
     z-index: 50;
     background: color-mix(in srgb, var(--color-cream) 94%, transparent);
     backdrop-filter: blur(10px);
-    border-bottom: 1.5px solid color-mix(in srgb, var(--color-peach) 70%, transparent);
+    box-shadow: 0 8px 24px -20px rgba(74, 53, 38, 0.18);
   }
 
   .hdr {
@@ -225,9 +225,9 @@ const navLinks: Array<{ key: RouteKey; label: string }> = [
     display: inline-flex;
     align-items: center;
     background: var(--color-peach-wash);
-    border: 1.5px solid color-mix(in srgb, var(--color-apricot) 40%, transparent);
+    border: none;
     border-radius: 999px;
-    padding: 2px;
+    padding: 3px;
   }
 
   .lang-btn {
@@ -272,11 +272,17 @@ const navLinks: Array<{ key: RouteKey; label: string }> = [
     justify-content: center;
     width: 48px;
     height: 48px;
-    border-radius: 12px;
-    border: 1.5px solid color-mix(in srgb, var(--color-apricot) 48%, transparent);
+    border-radius: 14px;
+    border: none;
     background: var(--color-white);
+    box-shadow: var(--shadow-pill);
     color: var(--color-cocoa);
     cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .menu-toggle:hover {
+    box-shadow: var(--shadow-soft);
   }
 
   .menu-icon-open,
@@ -298,9 +304,7 @@ const navLinks: Array<{ key: RouteKey; label: string }> = [
 
   .mobile-drawer {
     background: var(--color-cream);
-    border-top: 1.5px solid color-mix(in srgb, var(--color-peach) 70%, transparent);
-    border-bottom: 1.5px solid color-mix(in srgb, var(--color-peach) 80%, transparent);
-    box-shadow: 0 18px 34px -22px rgba(74, 53, 38, 0.35);
+    box-shadow: 0 20px 38px -20px rgba(74, 53, 38, 0.25);
   }
 
   .mobile-drawer__inner {

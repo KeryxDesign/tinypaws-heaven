@@ -40,20 +40,22 @@ const videos = [
   <section class="sec sec-cream">
     <div class="wrap">
       <div class="cat-header">
-        <span class="pill pill-available">{p.badge}</span>
-        <h1>{p.h1}</h1>
-        <p class="lead">{p.subtitle}</p>
+        <span class="pill pill-available hero-anim hero-anim-1">{p.badge}</span>
+        <h1 class="hero-anim hero-anim-1">{p.h1}</h1>
+        <p class="lead hero-anim hero-anim-2">{p.subtitle}</p>
       </div>
 
       <div class="gallery-grid">
         {p.gallery.map((photo, idx) => (
-          <CatPhoto
-            photoKey={photo.photoKey}
-            alt={photo.caption}
-            caption={photo.caption}
-            ratio="4/3"
-            priority={idx === 0}
-          />
+          <div class:list={['reveal-on-scroll', `reveal-d${idx + 1}`]}>
+            <CatPhoto
+              photoKey={photo.photoKey}
+              alt={photo.caption}
+              caption={photo.caption}
+              ratio="4/3"
+              priority={idx === 0}
+            />
+          </div>
         ))}
       </div>
     </div>
@@ -62,13 +64,13 @@ const videos = [
   <!-- Story & Personality -->
   <section class="sec sec-peach">
     <div class="wrap two-col">
-      <div class="content-block">
+      <div class="content-block reveal-on-scroll">
         <h2>{p.storyTitle}</h2>
         <p>{p.storyP1}</p>
         <p>{p.storyP2}</p>
       </div>
 
-      <div class="content-block">
+      <div class="content-block reveal-on-scroll reveal-d1">
         <h2>{p.personalityTitle}</h2>
         <ul class="detail-list">
           {p.personality.map((item) => (
@@ -84,7 +86,7 @@ const videos = [
   <!-- Health & Compatibility -->
   <section class="sec sec-cream">
     <div class="wrap two-col">
-      <div class="content-block">
+      <div class="content-block reveal-on-scroll">
         <h2>{p.healthTitle}</h2>
         <ul class="health-list">
           {p.health.map((item) => (
@@ -100,7 +102,7 @@ const videos = [
         </ul>
       </div>
 
-      <div class="content-block">
+      <div class="content-block reveal-on-scroll reveal-d1">
         <h2>{p.compatTitle}</h2>
         <ul class="detail-list">
           {p.compat.map((item) => (
@@ -116,13 +118,13 @@ const videos = [
   <!-- Nora Videos -->
   <section class="sec sec-peach">
     <div class="wrap">
-      <div class="video-header">
+      <div class="video-header reveal-on-scroll">
         <h2>{videoSection.title}</h2>
         <p class="lead">{videoSection.subtitle}</p>
       </div>
       <div class="video-grid">
-        {videos.map((v) => (
-          <figure class="video-card">
+        {videos.map((v, idx) => (
+          <figure class:list={['video-card reveal-on-scroll', `reveal-d${idx + 1}`]}>
             <div class="video-frame">
               <video controls playsinline preload="metadata">
                 <source src={v.src} type="video/mp4" />
@@ -137,7 +139,7 @@ const videos = [
 
   <!-- Final CTA -->
   <section class="sec sec-cocoa">
-    <div class="wrap wrap-narrow final-cta">
+    <div class="wrap wrap-narrow final-cta reveal-on-scroll">
       <h2>{p.ctaTitle}</h2>
       <p class="lead">{p.ctaText}</p>
       <div class="cta-row">
@@ -192,10 +194,11 @@ const videos = [
 
   .detail-list li {
     background: var(--color-white);
-    border: 1.5px solid color-mix(in srgb, var(--color-peach) 80%, transparent);
-    border-radius: 16px;
-    padding: 1.1rem 1.25rem;
+    border: none;
+    border-radius: 18px;
+    padding: 1.2rem 1.35rem;
     line-height: 1.58;
+    box-shadow: var(--shadow-soft);
   }
 
   .health-list {
@@ -212,14 +215,14 @@ const videos = [
     align-items: flex-start;
     gap: 0.85rem;
     background: var(--color-white);
-    border: 1.5px solid color-mix(in srgb, var(--color-leaf) 35%, transparent);
-    border-radius: 16px;
-    padding: 1.1rem 1.25rem;
+    border: none;
+    border-radius: 18px;
+    padding: 1.2rem 1.35rem;
     line-height: 1.58;
+    box-shadow: var(--shadow-soft);
   }
 
   .health-item.is-todo {
-    border-color: color-mix(in srgb, var(--color-honey) 75%, transparent);
     background: var(--color-honey-soft);
   }
 
@@ -274,17 +277,27 @@ const videos = [
     display: flex;
     flex-direction: column;
     gap: 0.65rem;
+    transition: transform 0.3s var(--ease-out-expo);
+  }
+
+  .video-card:hover {
+    transform: translateY(-4px);
   }
 
   .video-frame {
     aspect-ratio: 9 / 16;
     max-height: 520px;
     width: 100%;
-    border-radius: 18px;
+    border-radius: 20px;
     overflow: hidden;
     background: var(--color-cocoa);
-    border: 1.5px solid color-mix(in srgb, var(--color-apricot) 55%, transparent);
-    box-shadow: 0 12px 26px -18px rgba(74, 53, 38, 0.45);
+    border: none;
+    box-shadow: var(--shadow-soft);
+    transition: box-shadow 0.3s ease;
+  }
+
+  .video-card:hover .video-frame {
+    box-shadow: var(--shadow-hover);
   }
 
   .video-frame video {

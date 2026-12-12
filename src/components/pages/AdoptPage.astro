@@ -27,8 +27,8 @@ const f = c.adopt;
     <div class="wrap adopt-layout">
       <!-- Intro -->
       <div class="adopt-intro">
-        <h1>{f.h1}</h1>
-        <p class="lead">{f.subtitle}</p>
+        <h1 class="hero-anim hero-anim-1">{f.h1}</h1>
+        <p class="lead hero-anim hero-anim-2">{f.subtitle}</p>
       </div>
 
       <!-- 3-Step Form Card -->
@@ -718,10 +718,10 @@ const f = c.adopt;
 
   .form-card {
     background: var(--color-white);
-    border: 1.5px solid color-mix(in srgb, var(--color-peach) 90%, transparent);
-    border-radius: 24px;
-    padding: clamp(1.35rem, 3.8vw, 2.5rem);
-    box-shadow: 0 14px 36px -26px rgba(74, 53, 38, 0.25);
+    border: none;
+    border-radius: 26px;
+    padding: clamp(1.45rem, 3.8vw, 2.6rem);
+    box-shadow: var(--shadow-soft);
   }
 
   /* Progress Bar */
@@ -819,6 +819,24 @@ const f = c.adopt;
     display: none;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    .wizard-step:not([hidden]),
+    .thank-you:not([hidden]) {
+      animation: stepFadeIn 0.34s var(--ease-out-expo) both;
+    }
+
+    @keyframes stepFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  }
+
   .step-heading {
     font-family: var(--font-display);
     font-weight: 800;
@@ -857,21 +875,21 @@ const f = c.adopt;
   .text-input {
     width: 100%;
     min-height: 50px;
-    padding: 0.78rem 1rem;
-    border-radius: 12px;
-    border: 1.5px solid color-mix(in srgb, var(--color-apricot) 65%, transparent);
+    padding: 0.82rem 1.05rem;
+    border-radius: 14px;
+    border: none;
     background: var(--color-cream);
     color: var(--color-cocoa);
     font-family: var(--font-body);
     font-size: 1.05rem;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
+    transition: background-color 0.16s ease, box-shadow 0.16s ease;
   }
 
-  .text-input:focus {
+  .text-input:focus,
+  .text-input:focus-visible {
     background: var(--color-white);
-    border-color: var(--color-terracotta);
     outline: none;
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-terracotta) 18%, transparent);
+    box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--color-terracotta) 35%, transparent), var(--shadow-pill);
   }
 
   .text-area {
@@ -880,7 +898,7 @@ const f = c.adopt;
     line-height: 1.55;
   }
 
-  /* Choice Cards (Radio / Checkbox) */
+  /* Choice Cards (Radio / Checkbox, borderless tonal) */
   .choice-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -896,24 +914,24 @@ const f = c.adopt;
     align-items: center;
     gap: 0.75rem;
     min-height: 50px;
-    padding: 0.75rem 1rem;
-    border-radius: 12px;
-    border: 1.5px solid color-mix(in srgb, var(--color-peach) 95%, transparent);
+    padding: 0.8rem 1.05rem;
+    border-radius: 14px;
+    border: none;
     background: var(--color-cream);
     cursor: pointer;
     font-weight: 600;
     font-size: 1rem;
     line-height: 1.35;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
+    transition: background-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
   }
 
   .choice-card:hover {
-    border-color: var(--color-apricot);
+    background: color-mix(in srgb, var(--color-peach-wash) 75%, var(--color-cream));
   }
 
   .choice-card:has(input:checked) {
-    border-color: var(--color-terracotta);
     background: var(--color-peach-wash);
+    box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--color-terracotta) 45%, transparent);
   }
 
   .choice-card input {
@@ -924,16 +942,16 @@ const f = c.adopt;
     margin: 0;
   }
 
-  /* Conditional Blocks */
+  /* Conditional Blocks (borderless tonal) */
   .conditional-note {
     display: flex;
     align-items: flex-start;
     gap: 0.7rem;
     margin-top: 0.45rem;
-    padding: 1rem 1.1rem;
-    border-radius: 14px;
+    padding: 1.05rem 1.15rem;
+    border-radius: 16px;
     background: var(--color-honey-soft);
-    border: 1.5px solid color-mix(in srgb, var(--color-honey) 70%, transparent);
+    border: none;
     font-size: 0.98rem;
     line-height: 1.55;
     color: var(--color-cocoa);
@@ -949,13 +967,17 @@ const f = c.adopt;
 
   .conditional-box {
     margin-top: 0.5rem;
-    padding: 1.1rem;
-    border-radius: 14px;
+    padding: 1.15rem;
+    border-radius: 16px;
     background: var(--color-peach-wash);
-    border: 1.5px solid color-mix(in srgb, var(--color-apricot) 45%, transparent);
+    border: none;
     display: flex;
     flex-direction: column;
     gap: 0.6rem;
+  }
+
+  .conditional-box .text-input {
+    background: var(--color-white);
   }
 
   .conditional-box[hidden],
@@ -963,7 +985,7 @@ const f = c.adopt;
     display: none;
   }
 
-  /* Agreements */
+  /* Agreements (borderless tonal) */
   .agreements-list {
     display: flex;
     flex-direction: column;
@@ -974,18 +996,19 @@ const f = c.adopt;
     display: flex;
     align-items: flex-start;
     gap: 0.8rem;
-    padding: 0.95rem 1.05rem;
-    border-radius: 14px;
-    border: 1.5px solid color-mix(in srgb, var(--color-peach) 95%, transparent);
+    padding: 1rem 1.1rem;
+    border-radius: 16px;
+    border: none;
     background: var(--color-cream);
     cursor: pointer;
     font-size: 1rem;
     line-height: 1.5;
+    transition: background-color 0.16s ease, box-shadow 0.16s ease;
   }
 
   .agree-card:has(input:checked) {
-    border-color: var(--color-leaf);
     background: var(--color-leaf-bg);
+    box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--color-leaf) 40%, transparent);
   }
 
   .agree-card input {
@@ -1000,9 +1023,9 @@ const f = c.adopt;
     font-size: 0.92rem;
     line-height: 1.55;
     color: var(--color-slate);
-    padding: 0.85rem 1rem;
+    padding: 0.9rem 1.05rem;
     background: var(--color-cream);
-    border-radius: 12px;
+    border-radius: 14px;
   }
 
   /* Errors */
@@ -1015,10 +1038,10 @@ const f = c.adopt;
   }
 
   .form-global-error {
-    padding: 0.9rem 1rem;
+    padding: 0.95rem 1.1rem;
     background: #fdecec;
-    border: 1.5px solid #e5a5a5;
-    border-radius: 12px;
+    border: none;
+    border-radius: 14px;
   }
 
   /* Actions */
@@ -1043,7 +1066,7 @@ const f = c.adopt;
   /* Thank You */
   .form-card.is-submitted {
     padding: clamp(1.75rem, 5vw, 3rem);
-    border-color: color-mix(in srgb, var(--color-leaf) 45%, transparent);
+    box-shadow: var(--shadow-hover);
   }
 
   .thank-you {
@@ -1084,9 +1107,9 @@ const f = c.adopt;
   /* Quick Contact */
   .quick-contact {
     background: var(--color-peach-wash);
-    border: 1.5px solid color-mix(in srgb, var(--color-peach) 90%, transparent);
-    border-radius: 18px;
-    padding: 1.25rem 1.4rem;
+    border: none;
+    border-radius: 20px;
+    padding: 1.35rem 1.5rem;
     font-size: 1rem;
     line-height: 1.6;
   }

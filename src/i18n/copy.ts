@@ -251,7 +251,7 @@ export const copy: Record<Locale, SiteCopy> = {
       adopt: {
         title: 'Apply to Adopt Nora | Tiny Paws Haven',
         description:
-          'Apply to adopt Nora in 2-3 minutes. We reply within 24-48 hours for a friendly chat, zero pressure.',
+          'Apply to adopt Nora in 2-3 minutes. A few practical questions to start our chat; we reply within 24-48 hours.',
       },
       notFound: {
         title: 'Page Not Found | Tiny Paws Haven',
@@ -267,7 +267,7 @@ export const copy: Record<Locale, SiteCopy> = {
       ctaPrimary: 'Meet Nora',
       ctaSecondary: 'Apply to Adopt',
       heroCaption: 'Nora, black-and-white kitten rescued in Tirana on December 10, 2026.',
-      heroPhotoBadge: 'Available for adoption',
+      heroPhotoBadge: '~2 months old · Ready now',
       trustbar: [
         {
           title: 'Raised in our home',
@@ -283,10 +283,10 @@ export const copy: Record<Locale, SiteCopy> = {
         },
       ],
       nora: {
-        badge: 'Available for adoption',
+        badge: '~2 months old · Ready for adoption',
         h2: 'Meet Nora',
-        text: 'On December 10, 2026, we found Nora curled up in the freezing Tirana rain, soaked, dirty, and covered in fleas. Five minutes after we picked her up, she was already purring. She loves cuddles, stayed surprisingly calm through her first flea bath (with a Churu treat as her reward), and is now safe with us while our local vet handles her check-up and first deworming.',
-        details: 'Female · Black & white kitten · Tirana (or travel agreed together)',
+        text: 'On December 10, 2026, we found Nora (about 2 months old) curled up in the freezing Tirana rain, soaked, dirty, and covered in fleas. Five minutes after we picked her up, she was already purring. She loves cuddles, stayed calm through her first flea bath (rewarded with Churu), and is ready for her new home: deworming is scheduled right before pick-up, while vaccinations are still to be done with your vet.',
+        details: 'Female · ~2 months old · Ready now · Tirana / Albania',
         btnPrimary: "Read Nora's full story",
         btnSecondary: 'Apply to adopt Nora',
       },
@@ -348,9 +348,9 @@ export const copy: Record<Locale, SiteCopy> = {
       },
     },
     cats: {
-      badge: 'Currently fostered · Available for adoption',
+      badge: '~2 months old · Ready for adoption now',
       h1: 'Nora',
-      subtitle: 'Black-and-white female kitten · Rescued in Tirana on December 10, 2026',
+      subtitle: 'Black-and-white female kitten, about 2 months old · Ready for adoption in Tirana',
       gallery: [
         {
           photoKey: 'nora-1',
@@ -394,12 +394,12 @@ export const copy: Record<Locale, SiteCopy> = {
         },
         {
           label: 'Vet check-up & deworming',
-          text: 'Followed by our local Tirana vet for her full check-up, first deworming, and first vaccine dose if the vet recommends starting now.',
+          text: 'Deworming is coming up right before she leaves for her new home, with our local Tirana vet.',
           done: true,
         },
         {
           label: 'Still to do with your vet',
-          text: 'Nora is not fully vaccinated yet. Her remaining vaccine boosters and future spaying will be arranged and paid for by you once she settles in.',
+          text: 'Nora still needs her vaccinations and future spaying. Both will be arranged and paid for by you with your own vet.',
           done: false,
         },
       ],
@@ -411,11 +411,11 @@ export const copy: Record<Locale, SiteCopy> = {
         },
         {
           label: 'Where she can go',
-          text: 'Available in Tirana. Live elsewhere in Albania or abroad? We can talk, as long as we agree on safe travel together before pick-up day (travel costs are covered by the adopter).',
+          text: 'Ready for adoption in Tirana and across Albania (travel agreed together, costs covered by the adopter). Live abroad? Taking a kitten out of Albania requires export vaccines, documents, and waiting times, so write to us only if you can wait and cover all travel and paperwork costs.',
         },
       ],
       ctaTitle: 'Think Nora belongs on your sofa?',
-      ctaText: 'The form takes 2-3 minutes. No pressure and no commitment just by writing to us.',
+      ctaText: 'A few practical questions (2-3 minutes) to see if Nora would be happy with you. Not a test, just the start of our chat.',
       ctaBtn: 'Apply to adopt Nora',
       ctaSecondary: 'Read how adoption works first',
     },
@@ -544,7 +544,7 @@ export const copy: Record<Locale, SiteCopy> = {
     adopt: {
       h1: 'Apply to adopt Nora',
       subtitle:
-        'Takes 2-3 minutes. We reply within 24-48 hours. Filling out this form is just the start of a friendly chat, zero pressure.',
+        'A few practical questions (2-3 minutes) to see if Nora would be happy with you. Not a test, just the start of our chat. We reply within 24-48 hours.',
       quickContactLead: 'Prefer to ask a quick question first? Write to us on ',
       quickContactMid1: ', ',
       quickContactMid2: ', or email ',
@@ -569,7 +569,7 @@ export const copy: Record<Locale, SiteCopy> = {
       locationLabel: 'Where do you live?',
       locationOptions: ['Tirana', 'Elsewhere in Albania', 'Abroad'],
       locationNote:
-        'Good to know: Tiny Paws Haven does not pay for transport. If we are a match, we will plan safe travel together before pick-up day, with travel costs covered by you.',
+        'Good to know: Tiny Paws Haven does not pay for transport. Within Albania we plan pick-up together; for adoptions abroad, export vaccines, paperwork, and waiting times are required and covered by the adopter.',
       householdLabel: 'Who lives in your home?',
       householdOptions: ['I live alone', 'With my partner', 'With roommates', 'With kids'],
       kidsAgeLabel: 'How old are the kids?',
@@ -671,7 +671,7 @@ export const copy: Record<Locale, SiteCopy> = {
       adopt: {
         title: 'Candidati per adottare Nora | Tiny Paws Haven',
         description:
-          "Bastano 2-3 minuti. Ti rispondiamo entro 24-48 ore. Compilare il form è solo l'inizio di una chiacchierata, nessuna pressione.",
+          "Poche domande pratiche (2-3 minuti) per capire se Nora starebbe bene da te. Nessun esame, solo il punto di partenza per conoscerci. Ti rispondiamo entro 24-48 ore.",
       },
       notFound: {
         title: 'Pagina non trovata | Tiny Paws Haven',
@@ -687,7 +687,7 @@ export const copy: Record<Locale, SiteCopy> = {
       ctaPrimary: 'Conosci Nora',
       ctaSecondary: 'Candidati',
       heroCaption: 'Nora, cucciola bianco e nera salvata a Tirana il 10 dicembre 2026.',
-      heroPhotoBadge: 'Cerca casa',
+      heroPhotoBadge: 'Circa 2 mesi · Già pronta',
       trustbar: [
         {
           title: 'Cresciuta in casa con noi',
@@ -703,10 +703,10 @@ export const copy: Record<Locale, SiteCopy> = {
         },
       ],
       nora: {
-        badge: 'Cerca casa',
+        badge: "Circa 2 mesi · Già pronta per l'adozione",
         h2: 'Conosci Nora',
-        text: 'Il 10 dicembre 2026 abbiamo trovato Nora rannicchiata sotto la pioggia gelata a Tirana, sporchissima e piena di pulci. Cinque minuti dopo averla raccolta stava già facendo le fusa. È dolcissima, è rimasta sorprendentemente calma durante il suo primo bagnetto antipulci (premiata con uno snack Churu) e ora è al sicuro con noi mentre il veterinario di quartiere segue visita e prima sverminazione.',
-        details: 'Femmina · Cucciola bianco e nera · Tirana (o accordo sul viaggio)',
+        text: 'Il 10 dicembre 2026 abbiamo trovato Nora (circa 2 mesi) rannicchiata sotto la pioggia gelata a Tirana, sporchissima e piena di pulci. Cinque minuti dopo stava già facendo le fusa. È dolcissima, ha affrontato con calma il suo primo bagnetto antipulci (premiata con Churu) ed è già pronta per trovare casa: sta per fare la sverminazione prima del ritiro, mentre le vaccinazioni sono ancora da fare con il tuo veterinario.',
+        details: 'Femmina · Circa 2 mesi · Già pronta · Tirana / Albania',
         btnPrimary: 'Leggi la storia di Nora',
         btnSecondary: 'Candidati per adottarla',
       },
@@ -768,9 +768,9 @@ export const copy: Record<Locale, SiteCopy> = {
       },
     },
     cats: {
-      badge: 'In stallo con noi · Cerca casa',
+      badge: "Circa 2 mesi · Già pronta per l'adozione",
       h1: 'Nora',
-      subtitle: 'Cucciola femmina bianco e nera · Salvata a Tirana il 10 dicembre 2026',
+      subtitle: "Cucciola femmina bianco e nera, circa 2 mesi · Già pronta per l'adozione a Tirana",
       gallery: [
         {
           photoKey: 'nora-1',
@@ -814,12 +814,12 @@ export const copy: Record<Locale, SiteCopy> = {
         },
         {
           label: 'Visita veterinaria e sverminazione',
-          text: "Seguita dal nostro veterinario di quartiere a Tirana per la visita completa, la prima sverminazione e l'eventuale prima dose di vaccino, se consigliata dal veterinario.",
+          text: "Sta per fare la sverminazione prima del ritiro con il nostro veterinario di quartiere a Tirana.",
           done: true,
         },
         {
           label: 'Da completare con il tuo veterinario',
-          text: 'Nora non ha ancora finito il ciclo vaccinale. I richiami vaccinali successivi e la sterilizzazione futura saranno a tuo carico quando crescerà.',
+          text: 'Le vaccinazioni e la sterilizzazione futura di Nora sono ancora da fare e restano a carico tuo, con il tuo veterinario.',
           done: false,
         },
       ],
@@ -831,12 +831,12 @@ export const copy: Record<Locale, SiteCopy> = {
         },
         {
           label: 'Dove può essere adottata',
-          text: "Adottabile a Tirana. Vivi altrove in Albania o all'estero? Possiamo parlarne, purché ci mettiamo d'accordo insieme sul viaggio prima del giorno del ritiro (le spese di trasporto restano a carico tuo).",
+          text: "Già pronta per l'adozione a Tirana e in Albania (ci accordiamo sul ritiro, spese di trasporto a carico tuo). Vivi all'estero? Portare un cucciolo fuori dall'Albania richiede vaccini di esportazione, documenti e tempi di attesa: scrivici solo se puoi aspettare e coprire tutti i costi di viaggio e pratiche.",
         },
       ],
       ctaTitle: 'Pensi che Nora possa stare bene a casa tua?',
       ctaText:
-        'Compilare il form richiede 2-3 minuti. Nessun impegno definitivo solo per scriverci: prima ci conosciamo.',
+        'Poche domande pratiche (2-3 minuti) per capire se Nora starebbe bene da te. Nessun esame, solo il punto di partenza per conoscerci.',
       ctaBtn: 'Candidati per adottare Nora',
       ctaSecondary: "Scopri prima come funziona l'adozione",
     },
@@ -965,7 +965,7 @@ export const copy: Record<Locale, SiteCopy> = {
     adopt: {
       h1: 'Candidati per adottare Nora',
       subtitle:
-        "Bastano 2-3 minuti. Ti rispondiamo entro 24-48 ore. Compilare il form è solo l'inizio di una chiacchierata, nessuna pressione.",
+        "Poche domande pratiche (2-3 minuti) per capire se Nora starebbe bene da te. Nessun esame, solo il punto di partenza per conoscerci. Ti rispondiamo entro 24-48 ore.",
       quickContactLead: 'Preferisci farci una domanda prima? Scrivici su ',
       quickContactMid1: ', ',
       quickContactMid2: ' o via email a ',
@@ -990,7 +990,7 @@ export const copy: Record<Locale, SiteCopy> = {
       locationLabel: 'Dove vivi?',
       locationOptions: ['Tirana', 'Altrove in Albania', 'Estero'],
       locationNote:
-        'Buono a sapersi: Tiny Paws Haven non paga il trasporto. Se decidiamo di procedere, organizziamo insieme il viaggio prima del ritiro, con le spese a tuo carico.',
+        'Buono a sapersi: Tiny Paws Haven non paga il trasporto. In Albania ci accordiamo sul ritiro; per l’estero servono vaccini, documenti di esportazione e tempi di attesa, tutto a carico di chi adotta.',
       householdLabel: 'Con chi vivi?',
       householdOptions: ['Vivo da solo/a', 'In coppia', 'Con coinquilini', 'Con bambini'],
       kidsAgeLabel: 'Quanti anni hanno i bambini?',
@@ -1092,7 +1092,7 @@ export const copy: Record<Locale, SiteCopy> = {
       adopt: {
         title: 'Apliko për të birësuar Norën | Tiny Paws Haven',
         description:
-          'Zgjat 2-3 minuta. Të përgjigjemi brenda 24-48 orësh. Plotësimi i formularit është thjesht fillimi i një bisede miqësore, pa asnjë presion.',
+          'Disa pyetje praktike (2-3 minuta) për të kuptuar nëse Nora do të ndihej mirë te ti. Nuk është provim, vetëm fillimi i bisedës sonë. Të përgjigjemi brenda 24-48 orësh.',
       },
       notFound: {
         title: 'Faqja nuk u gjet | Tiny Paws Haven',
@@ -1108,7 +1108,7 @@ export const copy: Record<Locale, SiteCopy> = {
       ctaPrimary: 'Njihu me Norën',
       ctaSecondary: 'Apliko për birësim',
       heroCaption: 'Nora, kotele bardhë e zi e shpëtuar në Tiranë më 10 dhjetor 2026.',
-      heroPhotoBadge: 'Kërkon shtëpi',
+      heroPhotoBadge: 'Rreth 2 muajshe · Gati tani',
       trustbar: [
         {
           title: 'E rritur në shtëpinë tonë',
@@ -1124,10 +1124,10 @@ export const copy: Record<Locale, SiteCopy> = {
         },
       ],
       nora: {
-        badge: 'Kërkon shtëpi',
+        badge: 'Rreth 2 muajshe · Gati për birësim',
         h2: 'Njihu me Norën',
-        text: 'Më 10 dhjetor 2026 e gjetëm Norën të mbledhur kruspull në shiun e akullt të Tiranës, shumë të pisët dhe me pleshta. Pesë minuta pasi e morëm në krahë, nisi menjëherë të gërhiste me kënaqësi. Është super e dashur, qëndroi çuditërisht e qetë gjatë larjes së saj të parë kundër pleshtave (e shpërblyer me Churu) dhe tani është e sigurt me ne, ndërsa veterineri i lagjes po ndjek vizitën dhe dehelmimin e parë.',
-        details: 'Femër · Kotele bardhë e zi · Tiranë (ose me marrëveshje për udhëtimin)',
+        text: 'Më 10 dhjetor 2026 e gjetëm Norën (rreth 2 muajshe) të mbledhur kruspull në shiun e akullt të Tiranës, shumë të pisët dhe me pleshta. Pesë minuta më vonë nisi menjëherë të gërhiste me kënaqësi. Është super e dashur, qëndroi e qetë gjatë larjes kundër pleshtave (e shpërblyer me Churu) dhe është gati për shtëpinë e re: dehelmimi po bëhet para marrjes, ndërsa vaksinimet mbeten për t’u bërë me veterinerin tënd.',
+        details: 'Femër · Rreth 2 muajshe · Gati tani · Tiranë / Shqipëri',
         btnPrimary: 'Lexo historinë e Norës',
         btnSecondary: 'Apliko për të birësuar Norën',
       },
@@ -1189,9 +1189,9 @@ export const copy: Record<Locale, SiteCopy> = {
       },
     },
     cats: {
-      badge: 'Në kujdesin tonë · Kërkon shtëpi',
+      badge: 'Rreth 2 muajshe · Gati për birësim tani',
       h1: 'Nora',
-      subtitle: 'Kotele femër bardhë e zi · E shpëtuar në Tiranë më 10 dhjetor 2026',
+      subtitle: 'Kotele femër bardhë e zi, rreth 2 muajshe · Gati për birësim në Tiranë',
       gallery: [
         {
           photoKey: 'nora-1',
@@ -1235,12 +1235,12 @@ export const copy: Record<Locale, SiteCopy> = {
         },
         {
           label: 'Vizita te veterineri dhe dehelmimi',
-          text: 'Po ndiqet nga veterineri ynë i lagjes në Tiranë për vizitën, dehelmimin e parë dhe dozën e parë të vaksinës nëse veterineri e këshillon tani.',
+          text: 'Dehelmimi po bëhet këto ditë para ditës së marrjes, me veterinerin tonë të lagjes në Tiranë.',
           done: true,
         },
         {
           label: "Çfarë mbetet për t'u bërë me veterinerin tënd",
-          text: 'Nora nuk e ka përfunduar ende ciklin e vaksinave. Dozat e tjera të vaksinës dhe sterilizimi në të ardhmen do të organizohen dhe mbulohen nga ti.',
+          text: "Vaksinimet dhe sterilizimi i ardhshëm i Norës mbeten ende për t'u bërë dhe mbulohen nga ti me veterinerin tënd.",
           done: false,
         },
       ],
@@ -1252,11 +1252,11 @@ export const copy: Record<Locale, SiteCopy> = {
         },
         {
           label: 'Ku mund të birësohet',
-          text: 'E disponueshme në Tiranë. Jeton diku tjetër në Shqipëri apo jashtë vendit? Mund të flasim, mjafton të biem dakord bashkë për udhëtimin para ditës së marrjes (shpenzimet e transportit mbulohen nga birësuesi).',
+          text: 'Gati për birësim në Tiranë dhe në Shqipëri (biem dakord bashkë për marrjen, shpenzimet e transportit mbulohen nga ti). Jeton jashtë vendit? Dalja e një koteleje jashtë Shqipërisë kërkon vaksina eksporti, dokumente dhe kohë pritjeje, ndaj na shkruaj vetëm nëse mund të presësh dhe të mbulosh të gjitha shpenzimet.',
         },
       ],
       ctaTitle: 'Mendon se Nora i përket divanit tënd?',
-      ctaText: 'Formulari merr vetëm 2-3 minuta. Asnjë presion dhe asnjë detyrim vetëm sepse na shkruan.',
+      ctaText: 'Disa pyetje praktike (2-3 minuta) për të kuptuar nëse Nora do të ndihej mirë te ti. Nuk është provim, vetëm fillimi i bisedës sonë.',
       ctaBtn: 'Apliko për të birësuar Norën',
       ctaSecondary: 'Lexo më parë si funksionon birësimi',
     },
@@ -1386,7 +1386,7 @@ export const copy: Record<Locale, SiteCopy> = {
     adopt: {
       h1: 'Apliko për të birësuar Norën',
       subtitle:
-        'Zgjat 2-3 minuta. Të përgjigjemi brenda 24-48 orësh. Plotësimi i formularit është thjesht fillimi i një bisede miqësore, pa asnjë presion.',
+        'Disa pyetje praktike (2-3 minuta) për të kuptuar nëse Nora do të ndihej mirë te ti. Nuk është provim, vetëm fillimi i bisedës sonë. Të përgjigjemi brenda 24-48 orësh.',
       quickContactLead: 'Ke një pyetje të shpejtë më parë? Na shkruaj në ',
       quickContactMid1: ', ',
       quickContactMid2: ' ose me email në ',
@@ -1411,7 +1411,7 @@ export const copy: Record<Locale, SiteCopy> = {
       locationLabel: 'Ku jeton?',
       locationOptions: ['Tiranë', 'Diku tjetër në Shqipëri', 'Jashtë vendit'],
       locationNote:
-        'Mirë ta dish: Tiny Paws Haven nuk paguan transportin. Nëse vendosim të ecim përpara, organizojmë bashkë udhëtimin para ditës së marrjes, me shpenzimet e mbuluara nga ti.',
+        'Mirë ta dish: Tiny Paws Haven nuk paguan transportin. Brenda Shqipërisë biem dakord për marrjen; për jashtë vendit kërkohen vaksina, dokumente eksporti dhe kohë pritjeje, të gjitha me shpenzimet e tua.',
       householdLabel: 'Me kë jeton?',
       householdOptions: ['Jetoj vetëm', 'Me partnerin/en', 'Me shokë/shoqe shtëpie', 'Me fëmijë'],
       kidsAgeLabel: 'Sa vjeç janë fëmijët?',

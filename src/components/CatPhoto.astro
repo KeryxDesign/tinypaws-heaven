@@ -9,11 +9,21 @@ interface Props {
   caption?: string;
   shortLabel?: string;
   ratio?: '4/3' | '4/5' | '16/10' | '1/1';
+  position?: string;
   badge?: string;
   priority?: boolean;
 }
 
-const { photoKey, alt, caption, shortLabel, ratio = '4/3', badge, priority = false } = Astro.props;
+const {
+  photoKey,
+  alt,
+  caption,
+  shortLabel,
+  ratio = '4/3',
+  position,
+  badge,
+  priority = false,
+} = Astro.props;
 
 const defaultLabels: Record<string, string> = {
   'nora-1': 'Nora',
@@ -24,7 +34,18 @@ const defaultLabels: Record<string, string> = {
   koko: 'Koko',
 };
 
-const placeholderLabel = shortLabel ?? defaultLabels[photoKey.toLowerCase()] ?? 'Tiny Paws Haven';
+const OBJECT_POSITIONS: Record<string, string> = {
+  'nora-1': '50% 62%',
+  'nora-2': '48% 35%',
+  'nora-3': '50% 42%',
+  mochi: '35% 75%',
+  pashem: '50% 45%',
+  koko: '58% 45%',
+};
+
+const keyLower = photoKey.toLowerCase();
+const placeholderLabel = shortLabel ?? defaultLabels[keyLower] ?? 'Tiny Paws Haven';
+const objectPosition = position ?? OBJECT_POSITIONS[keyLower] ?? '50% 50%';
 
 // Automatic drop-in support: place e.g. src/assets/cats/nora-1.jpg, mochi.jpg, pashem.jpg, koko.jpg
 const localPhotos = import.meta.glob<{ default: ImageMetadata }>(
@@ -36,7 +57,7 @@ let matchedImage: ImageMetadata | undefined;
 for (const [path, mod] of Object.entries(localPhotos)) {
   const filename = path.split('/').pop() ?? '';
   const stem = filename.replace(/\.[^.]+$/, '').toLowerCase();
-  if (stem === photoKey.toLowerCase()) {
+  if (stem === keyLower) {
     matchedImage = mod.default;
     break;
   }
@@ -50,6 +71,7 @@ for (const [path, mod] of Object.entries(localPhotos)) {
         src={matchedImage}
         alt={alt}
         class="photo-frame__img"
+        style={`object-position: ${objectPosition};`}
         widths={[480, 760, 1080]}
         sizes="(max-width: 768px) 100vw, 560px"
         loading={priority ? 'eager' : 'lazy'}
@@ -75,13 +97,26 @@ for (const [path, mod] of Object.entries(localPhotos)) {
     border-radius: 22px;
     overflow: hidden;
     background: var(--color-peach-wash);
-    border: 1.5px solid color-mix(in srgb, var(--color-apricot) 42%, transparent);
+    border: none;
+    box-shadow: var(--shadow-soft);
+    transition: box-shadow 0.35s ease;
+  }
+
+  .photo-figure:hover .photo-frame {
+    box-shadow: var(--shadow-hover);
   }
 
   .photo-frame__img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.45s ease;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .photo-figure:hover .photo-frame__img {
+      transform: scale(1.035);
+    }
   }
 
   .photo-frame__placeholder {
@@ -117,6 +152,6 @@ for (const [path, mod] of Object.entries(localPhotos)) {
     position: absolute;
     top: 0.9rem;
     left: 0.9rem;
-    box-shadow: 0 4px 12px rgba(74, 53, 38, 0.12);
+    box-shadow: 0 6px 16px -6px rgba(74, 53, 38, 0.22);
   }
 </style>

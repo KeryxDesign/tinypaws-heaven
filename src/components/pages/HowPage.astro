@@ -17,18 +17,18 @@ const p = c.how;
   <!-- Intro -->
   <section class="sec sec-cream">
     <div class="wrap wrap-narrow page-intro">
-      <h1>{p.h1}</h1>
-      <p class="lead">{p.subtitle}</p>
+      <h1 class="hero-anim hero-anim-1">{p.h1}</h1>
+      <p class="lead hero-anim hero-anim-2">{p.subtitle}</p>
     </div>
   </section>
 
   <!-- 5 Steps -->
   <section class="sec sec-peach">
     <div class="wrap wrap-narrow">
-      <h2>{p.stepsTitle}</h2>
+      <h2 class="reveal-on-scroll">{p.stepsTitle}</h2>
       <ol class="steps-list">
         {p.steps.map((step, i) => (
-          <li class="step-row">
+          <li class="step-row reveal-on-scroll">
             <span class="step-num" aria-hidden="true">{i + 1}</span>
             <div class="step-body">
               <h3>{step.title}</h3>
@@ -43,7 +43,7 @@ const p = c.how;
   <!-- Money Up Front Box -->
   <section class="sec sec-cream">
     <div class="wrap">
-      <div class="transparency-box money-full">
+      <div class="transparency-box money-full reveal-on-scroll">
         <h2>{p.moneyTitle}</h2>
         <p class="lead">{p.moneyIntro}</p>
 
@@ -85,10 +85,10 @@ const p = c.how;
   <!-- What we do not do -->
   <section class="sec sec-peach">
     <div class="wrap wrap-narrow">
-      <h2>{p.notDoTitle}</h2>
+      <h2 class="reveal-on-scroll">{p.notDoTitle}</h2>
       <ul class="notdo-grid">
-        {p.notDo.map((item) => (
-          <li class="notdo-card">
+        {p.notDo.map((item, idx) => (
+          <li class:list={['notdo-card reveal-on-scroll', `reveal-d${(idx % 2) + 1}`]}>
             <strong>{item.label}:</strong> {item.text}
           </li>
         ))}
@@ -98,7 +98,7 @@ const p = c.how;
 
   <!-- Final CTA -->
   <section class="sec sec-cocoa">
-    <div class="wrap wrap-narrow final-cta">
+    <div class="wrap wrap-narrow final-cta reveal-on-scroll">
       <h2>{p.ctaTitle}</h2>
       <div class="cta-row">
         <a href={localizedPath(lang, 'adopt')} class="btn btn-honey">
@@ -130,10 +130,17 @@ const p = c.how;
     display: flex;
     align-items: flex-start;
     gap: 1.1rem;
-    background: var(--color-cream);
-    border: 1.5px solid color-mix(in srgb, var(--color-peach) 85%, transparent);
-    border-radius: 18px;
-    padding: 1.35rem 1.4rem;
+    background: var(--color-white);
+    border: none;
+    border-radius: 20px;
+    padding: 1.45rem 1.5rem;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.28s var(--ease-out-expo), box-shadow 0.28s ease;
+  }
+
+  .step-row:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
   }
 
   .step-num {
@@ -177,9 +184,9 @@ const p = c.how;
 
   .money-col {
     background: var(--color-cream);
-    border-radius: 16px;
-    padding: 1.35rem;
-    border: 1.5px solid color-mix(in srgb, var(--color-peach) 70%, transparent);
+    border-radius: 18px;
+    padding: 1.45rem;
+    border: none;
   }
 
   .money-col h3 {
@@ -230,8 +237,7 @@ const p = c.how;
   .money-closing {
     font-weight: 600;
     color: var(--color-cocoa);
-    padding-top: 1rem;
-    border-top: 1.5px solid color-mix(in srgb, var(--color-peach) 80%, transparent);
+    padding-top: 0.75rem;
   }
 
   .notdo-grid {
@@ -244,11 +250,12 @@ const p = c.how;
   }
 
   .notdo-card {
-    background: var(--color-cream);
-    border: 1.5px solid color-mix(in srgb, var(--color-peach) 80%, transparent);
-    border-radius: 16px;
-    padding: 1.2rem 1.3rem;
+    background: var(--color-white);
+    border: none;
+    border-radius: 18px;
+    padding: 1.3rem 1.4rem;
     line-height: 1.58;
+    box-shadow: var(--shadow-soft);
   }
 
   .final-cta {

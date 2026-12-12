@@ -27,13 +27,13 @@ const trustIcons = ['home', 'shield', 'heart'] as const;
   <section class="sec sec-cream hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="kicker">
+        <p class="kicker hero-anim hero-anim-1">
           <Icon name="paw" size={18} class="kicker-icon" />
           <span>{h.kicker}</span>
         </p>
-        <h1>{h.h1}</h1>
-        <p class="lead hero-sub">{h.subtitle}</p>
-        <div class="cta-row hero-ctas">
+        <h1 class="hero-anim hero-anim-1">{h.h1}</h1>
+        <p class="lead hero-sub hero-anim hero-anim-2">{h.subtitle}</p>
+        <div class="cta-row hero-ctas hero-anim hero-anim-3">
           <a href={localizedPath(lang, 'cats')} class="btn btn-primary">
             <span>{h.ctaPrimary}</span>
             <Icon name="arrow-right" class="btn-icon" />
@@ -44,13 +44,13 @@ const trustIcons = ['home', 'shield', 'heart'] as const;
         </div>
       </div>
 
-      <div class="hero-visual">
+      <div class="hero-visual hero-anim-visual">
         <CatPhoto
           photoKey="nora-1"
           alt={h.heroCaption}
           caption={h.heroCaption}
           badge={h.heroPhotoBadge}
-          ratio="4/3"
+          ratio="1/1"
           priority={true}
         />
       </div>
@@ -61,7 +61,7 @@ const trustIcons = ['home', 'shield', 'heart'] as const;
   <section class="sec-tight sec-peach trust-sec" aria-label="Why foster at home">
     <div class="wrap trust-grid">
       {h.trustbar.map((item, idx) => (
-        <div class="trust-item">
+        <div class:list={['trust-item reveal-on-scroll', `reveal-d${idx + 1}`]}>
           <span class="trust-icon-wrap" aria-hidden="true">
             <Icon name={trustIcons[idx]} size={22} class="trust-icon" />
           </span>
@@ -77,7 +77,7 @@ const trustIcons = ['home', 'shield', 'heart'] as const;
   <!-- 3. FEATURED KITTEN: NORA -->
   <section class="sec sec-cream">
     <div class="wrap">
-      <div class="nora-feature">
+      <div class="nora-feature reveal-on-scroll">
         <div class="nora-feature__media">
           <CatPhoto
             photoKey="nora-2"
@@ -107,13 +107,13 @@ const trustIcons = ['home', 'shield', 'heart'] as const;
   <!-- 4. HOW ADOPTION WORKS + MONEY UP FRONT -->
   <section class="sec sec-peach">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal-on-scroll">
         <h2>{h.how.h2}</h2>
       </div>
 
       <ol class="steps-row">
         {h.how.steps.map((step, i) => (
-          <li class="step-item">
+          <li class:list={['step-item reveal-on-scroll', `reveal-d${i + 1}`]}>
             <span class="step-num" aria-hidden="true">{i + 1}</span>
             <h3 class="step-title">{step.title}</h3>
             <p class="step-text">{step.text}</p>
@@ -121,13 +121,13 @@ const trustIcons = ['home', 'shield', 'heart'] as const;
         ))}
       </ol>
 
-      <div class="transparency-box money-box">
+      <div class="transparency-box money-box reveal-on-scroll">
         <h3 class="money-title">{h.how.moneyTitle}</h3>
         <p class="money-p">{h.how.moneyP1}</p>
         <p class="money-p">{h.how.moneyP2}</p>
       </div>
 
-      <div class="sec-foot">
+      <div class="sec-foot reveal-on-scroll">
         <a href={localizedPath(lang, 'how')} class="text-link">
           <span>{h.how.link}</span>
           <Icon name="arrow-right" class="link-icon" />
@@ -139,14 +139,14 @@ const trustIcons = ['home', 'shield', 'heart'] as const;
   <!-- 5. HAPPY TAILS PREVIEW -->
   <section class="sec sec-cream">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal-on-scroll">
         <h2>{h.happy.h2}</h2>
         <p class="lead">{h.happy.subtitle}</p>
       </div>
 
       <div class="happy-grid">
-        {h.happy.cards.map((card) => (
-          <article class="happy-card">
+        {h.happy.cards.map((card, idx) => (
+          <article class:list={['happy-card reveal-on-scroll', `reveal-d${idx + 1}`]}>
             <CatPhoto photoKey={card.photoKey} alt={card.caption} ratio="4/3" />
             <div class="happy-card__body">
               <h3>{card.name}</h3>
@@ -156,7 +156,7 @@ const trustIcons = ['home', 'shield', 'heart'] as const;
         ))}
       </div>
 
-      <div class="sec-foot">
+      <div class="sec-foot reveal-on-scroll">
         <a href={localizedPath(lang, 'happy')} class="text-link">
           <span>{h.happy.link}</span>
           <Icon name="arrow-right" class="link-icon" />
@@ -167,7 +167,7 @@ const trustIcons = ['home', 'shield', 'heart'] as const;
 
   <!-- 6. ABOUT US + SOCIAL -->
   <section class="sec sec-peach">
-    <div class="wrap wrap-narrow about-strip">
+    <div class="wrap wrap-narrow about-strip reveal-on-scroll">
       <h2>{h.about.h2}</h2>
       <p class="about-strip__text">{h.about.text}</p>
       <div class="about-strip__actions">
@@ -205,9 +205,15 @@ const trustIcons = ['home', 'shield', 'heart'] as const;
 
   .hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
     gap: clamp(2rem, 4.5vw, 3.5rem);
     align-items: center;
+  }
+
+  .hero-visual {
+    max-width: 460px;
+    width: 100%;
+    margin-inline: auto;
   }
 
   .hero-sub {
@@ -218,11 +224,7 @@ const trustIcons = ['home', 'shield', 'heart'] as const;
     margin-top: 1.75rem;
   }
 
-  /* Trustbar */
-  .trust-sec {
-    border-block: 1.5px solid color-mix(in srgb, var(--color-peach) 80%, transparent);
-  }
-
+  /* Trustbar (borderless tonal band) */
   .trust-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -237,11 +239,12 @@ const trustIcons = ['home', 'shield', 'heart'] as const;
 
   .trust-icon-wrap {
     flex: none;
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
     background: var(--color-white);
-    border: 1.5px solid color-mix(in srgb, var(--color-apricot) 40%, transparent);
+    border: none;
+    box-shadow: var(--shadow-pill);
     color: var(--color-terracotta);
     display: grid;
     place-items: center;
@@ -265,16 +268,23 @@ const trustIcons = ['home', 'shield', 'heart'] as const;
     color: var(--color-slate);
   }
 
-  /* Nora Feature Card */
+  /* Nora Feature Card (borderless white card + soft warm shadow) */
   .nora-feature {
     display: grid;
     grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
     gap: clamp(1.5rem, 4vw, 3rem);
     align-items: center;
     background: var(--color-white);
-    border: 1.5px solid color-mix(in srgb, var(--color-peach) 85%, transparent);
+    border: none;
     border-radius: 26px;
-    padding: clamp(1.35rem, 3.2vw, 2.35rem);
+    padding: clamp(1.5rem, 3.4vw, 2.5rem);
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.32s var(--ease-out-expo), box-shadow 0.32s ease;
+  }
+
+  .nora-feature:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
   }
 
   .nora-feature__body {
@@ -293,10 +303,10 @@ const trustIcons = ['home', 'shield', 'heart'] as const;
     font-weight: 700;
     font-size: 0.96rem;
     color: var(--color-terracotta);
-    padding: 0.55rem 0.95rem;
+    padding: 0.6rem 1rem;
     background: var(--color-cream);
     border-radius: 12px;
-    border: 1px solid color-mix(in srgb, var(--color-peach) 80%, transparent);
+    border: none;
   }
 
   /* Steps + Money */
@@ -317,13 +327,20 @@ const trustIcons = ['home', 'shield', 'heart'] as const;
   }
 
   .step-item {
-    background: var(--color-cream);
-    border: 1.5px solid color-mix(in srgb, var(--color-peach) 80%, transparent);
+    background: var(--color-white);
+    border: none;
     border-radius: 20px;
-    padding: 1.45rem;
+    padding: 1.55rem;
+    box-shadow: var(--shadow-soft);
     display: flex;
     flex-direction: column;
     gap: 0.6rem;
+    transition: transform 0.28s var(--ease-out-expo), box-shadow 0.28s ease;
+  }
+
+  .step-item:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
   }
 
   .step-num {
@@ -380,6 +397,11 @@ const trustIcons = ['home', 'shield', 'heart'] as const;
     display: flex;
     flex-direction: column;
     gap: 1rem;
+    transition: transform 0.3s var(--ease-out-expo);
+  }
+
+  .happy-card:hover {
+    transform: translateY(-4px);
   }
 
   .happy-card__body {
@@ -409,8 +431,7 @@ const trustIcons = ['home', 'shield', 'heart'] as const;
   .about-strip__social {
     font-size: 1rem;
     color: var(--color-slate);
-    padding-top: 0.5rem;
-    border-top: 1px solid color-mix(in srgb, var(--color-apricot) 40%, transparent);
+    padding-top: 0.75rem;
   }
 
   .inline-link {
